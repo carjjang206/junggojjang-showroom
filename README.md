@@ -30,7 +30,8 @@ python3 web-showroom/build_web.py --force-media
 - `index.html`의 canonical/og:url/og:image, `robots.txt`, `sitemap.xml`이 위 주소 기준이므로 다른 도메인이면 함께 수정.
 
 ## 2026-12-25 웹 업데이트 메모
-- `전화문의` / `문자문의` 2버튼(게이트·푸터·상세 시트) + 우측 하단 플로팅 원형 2버튼(전화/문자, 모달 열림 시 숨김)
+- 푸터 개편(v4): 중복 버튼(전화문의·문자문의·오시는 길·내 차 팔기·대차)과 중복 매입 문구 제거 → 3층 구조(공식 채널 4종 YouTube·Instagram·TikTok·Facebook / 신뢰 배지·전시장 링크 공유·주소 복사·접이식 FAQ 3선 / 브랜드 명함)로 교체. 바로 위 중단 4버튼·플로팅 원형 2버튼·↑ 맨 위로는 유지
+- `전화문의` / `문자문의` 2버튼(게이트·상세 시트) + 우측 하단 플로팅 원형 2버튼(전화/문자, 모달 열림 시 숨김)
 - 모바일(≤640px) 기본 = 가로 컴팩트 리스트 / ⊞ 카드·☰ 리스트 토글(localStorage `jj_showroom_view`) · 모바일 카드 = 2열 그리드 · PC 기본 = 카드
 - 탭·가격대·정렬·입구 진입 시 맨 위 자동 스크롤, 스크롤 시 `↑ 맨 위로` 플로팅(원형 2버튼 위)
 - `img/showroom_*.jpg` 스프라이트는 `python3 web-showroom/make_sprites_web.py`로 생성(원본 `mini-apps/junggojjang-showroom/img`는 건드리지 않음)

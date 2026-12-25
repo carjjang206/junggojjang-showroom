@@ -361,3 +361,86 @@
     onScroll();
   }
 })();
+
+/* ══ 5) 2026-12-25 푸터 개편: 전시장 링크 공유 · 주소 복사 ══ */
+(function () {
+  var doc = document;
+  var SHARE_URL = 'https://carjjang206.github.io/junggojjang-showroom/';
+  var SHARE_TITLE = '중고짱 가상전시장';
+  var SHARE_TEXT = '중고짱 가상전시장 — 실제 매물 실사 사진·가격·성능기록부를 한눈에'; 
+  var ADDR = '인천광역시 서해구 염곡로52, 206호';
+  var toastEl = doc.getElementById('toast');
+  var toastTimer = null;
+
+  function footToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      doc.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = doc.execCommand('copy'); } catch (e2) { ok = false; }
+      doc.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return legacyCopy(text); }
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function shareShowroom() {
+    if (navigator.share) {
+      try {
+        navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyText(SHARE_URL).then(function (ok) {
+            footToast(ok ? '🔗 전시장 링크를 복사했어요' : '주소창의 주소를 복사해 주세요');
+          });
+        });
+        return;
+      } catch (e) { /* 아래 클립보드 복사로 폴백 */ }
+    }
+    copyText(SHARE_URL).then(function (ok) {
+      footToast(ok ? '🔗 전시장 링크를 복사했어요' : '주소창의 주소를 복사해 주세요');
+    });
+  }
+
+  function copyShowroomAddr() {
+    copyText(ADDR).then(function (ok) {
+      footToast(ok ? '📍 주소를 복사했어요' : '주소를 길게 눌러 복사해 주세요');
+    });
+  }
+
+  doc.addEventListener('click', function (ev) {
+    var el = ev.target;
+    var guard = 0;
+    while (el && el !== doc && guard < 8) {
+      if (el.getAttribute) {
+        if (el.hasAttribute('data-share-showroom')) { shareShowroom(); return; }
+        if (el.hasAttribute('data-copy-addr')) { copyShowroomAddr(); return; }
+      }
+      el = el.parentNode;
+      guard++;
+    }
+  });
+})();
