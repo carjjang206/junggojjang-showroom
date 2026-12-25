@@ -362,10 +362,11 @@
   }
 })();
 
-/* ══ 5) 2026-12-25 푸터 개편: 전시장 링크 공유 · 주소 복사 ══ */
+/* ══ 5) 2026-12-25 푸터 개편: 전시장 링크 공유 · 주소 복사 · 이 차 링크 복사 ══ */
 (function () {
   var doc = document;
   var SHARE_URL = 'https://carjjang206.github.io/junggojjang-showroom/';
+  var DETAIL_BASE = SHARE_URL + 'detail/';
   var SHARE_TITLE = '중고짱 가상전시장';
   var SHARE_TEXT = '중고짱 가상전시장 — 실제 매물 실사 사진·가격·성능기록부를 한눈에'; 
   var ADDR = '인천광역시 서해구 염곡로52, 206호';
@@ -431,6 +432,39 @@
     });
   }
 
+  /* 이 차 링크 복사 — 공유 시 카톡 미리보기(차량 사진·이름)가 뜨는 detail 랜딩 주소.
+     (detail 페이지는 즉시 ../?car=차량번호 로 이동해 같은 상세 시트를 연다.) */
+  function carLinkOf(btn) {
+    var plate = btn.getAttribute('data-copy-link') || '';
+    var slug = btn.getAttribute('data-link-slug') || '';
+    if (slug) return DETAIL_BASE + encodeURIComponent(slug) + '.html';
+    return SHARE_URL + '?car=' + encodeURIComponent(plate);
+  }
+
+  function shareCar(btn) {
+    var plate = btn.getAttribute('data-copy-link') || '';
+    if (!plate) return;
+    var carName = btn.getAttribute('data-car-name') || '';
+    var url = carLinkOf(btn);
+    var who = carName ? (carName + ' ' + plate) : '차량';
+    var title = who + ' | 중고짱 가상전시장';
+    var text = '중고짱 가상전시장 — ' + who + ' 실사 사진·가격·성능기록부';
+    if (navigator.share) {
+      try {
+        navigator.share({ title: title, text: text, url: url }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyText(url).then(function (ok) {
+            footToast(ok ? '🔗 이 차 링크를 복사했어요' : '주소창의 주소를 복사해 주세요');
+          });
+        });
+        return;
+      } catch (e) { /* 아래 클립보드 복사로 폴백 */ }
+    }
+    copyText(url).then(function (ok) {
+      footToast(ok ? '🔗 이 차 링크를 복사했어요' : '주소창의 주소를 복사해 주세요');
+    });
+  }
+
   doc.addEventListener('click', function (ev) {
     var el = ev.target;
     var guard = 0;
@@ -438,9 +472,113 @@
       if (el.getAttribute) {
         if (el.hasAttribute('data-share-showroom')) { shareShowroom(); return; }
         if (el.hasAttribute('data-copy-addr')) { copyShowroomAddr(); return; }
+        if (el.hasAttribute('data-copy-link')) { shareCar(el); return; }
       }
       el = el.parentNode;
       guard++;
     }
   });
+})();
+
+/* ══ 6) 2026-12-25 차량별 딥링크(?car=차량번호) — 자동 입장·상세 시트 열기 · 주소창 동기화 ══ */
+(function () {
+  var doc = document;
+  var box = doc.getElementById('sheetbox');
+  if (!box) return;
+  var toastEl = doc.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  function normPlate(s) { return String(s || '').replace(/\s+/g, '').toUpperCase(); }
+
+  var bays = doc.querySelectorAll('.bay[data-plate]');
+  var byPlate = {}, bySlug = {};
+  for (var i = 0; i < bays.length; i++) {
+    var p = normPlate(bays[i].getAttribute('data-plate'));
+    if (p) byPlate[p] = bays[i];
+    var sl = bays[i].getAttribute('data-slug');
+    if (sl) bySlug[sl] = bays[i];
+  }
+
+  function readCarParam() {
+    try { return (new URLSearchParams(window.location.search)).get('car') || ''; }
+    catch (e) {
+      var m = /[?&]car=([^&#]*)/.exec(window.location.search || '');
+      if (!m) return '';
+      try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e2) { return m[1]; }
+    }
+  }
+
+  var canon = doc.querySelector('link[rel="canonical"]');
+  var ogUrl = doc.querySelector('meta[property="og:url"]');
+  var BASE_CANON = canon ? canon.getAttribute('href') : '';
+  var BASE_OGURL = ogUrl ? ogUrl.getAttribute('content') : '';
+
+  function activePlate() {
+    var s = box.querySelector('.sheet.active[data-sheet]');
+    return s ? s.getAttribute('data-sheet') : '';
+  }
+
+  /* 주소창: 시트 열림 → ?car=<차량번호> (replaceState), 닫힘 → ?car= 제거. canonical/og:url 도 동기화 */
+  function syncUrl(plate) {
+    try {
+      var u = new URL(window.location.href);
+      if (plate) {
+        if (u.searchParams.get('car') !== plate) {
+          u.searchParams.set('car', plate);
+          window.history.replaceState(window.history.state, '', u.pathname + '?' + u.searchParams.toString() + u.hash);
+        }
+      } else if (u.searchParams.has('car')) {
+        u.searchParams.delete('car');
+        var q = u.searchParams.toString();
+        window.history.replaceState(window.history.state, '', u.pathname + (q ? '?' + q : '') + u.hash);
+      }
+      var carUrl = BASE_CANON + '?car=' + encodeURIComponent(plate);
+      if (canon) canon.setAttribute('href', plate ? carUrl : BASE_CANON);
+      if (ogUrl) ogUrl.setAttribute('content', plate ? carUrl : BASE_OGURL);
+    } catch (e) { /* file: 등에서도 조용히 무시 */ }
+  }
+
+  function onBoxChange() {
+    var open = box.classList.contains('show');
+    var plate = open ? activePlate() : '';
+    if (open && !plate) return;
+    syncUrl(plate);
+  }
+
+  if (window.MutationObserver) {
+    new MutationObserver(onBoxChange).observe(box, { attributes: true, attributeFilter: ['class'] });
+  } else {
+    doc.addEventListener('click', function () { window.setTimeout(onBoxChange, 80); });
+  }
+
+  /* ?car=<차량번호 또는 slug> 로 들어오면 해당 관(국산/수입)으로 자동 입장 후 상세 시트를 바로 연다 */
+  function openFromUrl() {
+    var raw = readCarParam();
+    if (!raw) return;
+    var key = normPlate(raw);
+    var bay = byPlate[key] || bySlug[String(raw).replace(/\s+/g, '')];
+    if (!bay) {
+      syncUrl('');
+      showToast('🔗 해당 차량을 찾을 수 없어요 — 판매 완료되었을 수 있어요');
+      return;
+    }
+    var hall = bay.getAttribute('data-hall') || 'kr';
+    if (doc.body.getAttribute('data-screen') !== 'inside') {
+      var portal = doc.querySelector('.portal[data-enter="' + hall + '"]');
+      if (portal) portal.click();
+    }
+    bay.click();
+    syncUrl(bay.getAttribute('data-plate') || '');
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', openFromUrl);
+  else openFromUrl();
 })();
