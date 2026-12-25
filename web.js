@@ -1,0 +1,301 @@
+/* 중고짱 가상전시장 — 웹 전용 동작 (theme.js 위에 얹는 보강 스크립트)
+   1) 문자(sms:) 링크에 차량 문의 문구를 기종별 구분자로 붙임
+   2) 상세 시트 전량 갤러리: 썸네일 스트립 동기화 · 크게 보기(라이트박스)
+   3) 성능기록부 원본 뷰어: 페이지 확대 · 닫기 · Esc 처리
+*/
+(function () {
+  var doc = document;
+  var TEL = '050-6771-1991';
+
+  /* ── 1) sms: 링크 본문 ── */
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var smsBtns = doc.querySelectorAll('a[data-sms-body]');
+  for (var si = 0; si < smsBtns.length; si++) {
+    var bodyTxt = smsBtns[si].getAttribute('data-sms-body') || '';
+    if (!bodyTxt) continue;
+    smsBtns[si].setAttribute('href', 'sms:' + TEL + (isIOS ? '&body=' : '?body=') + encodeURIComponent(bodyTxt));
+  }
+
+  /* ══ 2) 상세 갤러리 ══ */
+  var lb = doc.getElementById('lightbox');
+  var lbImg = doc.getElementById('lbImg');
+  var lbStage = doc.getElementById('lbStage');
+  var lbCount = doc.getElementById('lbCount');
+  var lbStrip = doc.getElementById('lbStrip');
+  var lbZoom = doc.getElementById('lbZoom');
+  var lbClose = doc.getElementById('lbClose');
+  var lbPrev = doc.getElementById('lbPrev');
+  var lbNext = doc.getElementById('lbNext');
+  var lbItems = [];
+  var lbIdx = 0;
+  var lbOpen = false;
+
+  function lbSetZoom(on) {
+    if (!lbImg) return;
+    lbImg.classList.toggle('zoomed', !!on);
+    if (lbZoom) lbZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (lbZoom) lbZoom.textContent = on ? '－ 원래대로' : '＋ 확대';
+    if (!on && lbStage) { lbStage.scrollLeft = 0; lbStage.scrollTop = 0; }
+  }
+
+  function lbShow(idx) {
+    if (!lbItems.length) return;
+    var n = lbItems.length;
+    idx = ((idx % n) + n) % n;
+    lbIdx = idx;
+    lbSetZoom(false);
+    lbImg.src = lbItems[idx].src;
+    lbImg.alt = lbItems[idx].alt || '';
+    if (lbCount) lbCount.textContent = (idx + 1) + ' / ' + n;
+    if (lbStrip) {
+      var ths = lbStrip.querySelectorAll('.lb-thumb');
+      for (var i = 0; i < ths.length; i++) ths[i].classList.toggle('is-on', i === idx);
+      if (ths[idx] && ths[idx].scrollIntoView) {
+        try { ths[idx].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      }
+    }
+    if (lbPrev) lbPrev.hidden = n < 2;
+    if (lbNext) lbNext.hidden = n < 2;
+  }
+
+  function lbOpenAt(items, idx) {
+    if (!lb || !lbImg || !items.length) return;
+    lbItems = items;
+    lbIdx = idx;
+    if (lbStrip) {
+      var html = '';
+      for (var i = 0; i < items.length; i++) {
+        html += '<button class="lb-thumb" type="button" data-idx="' + i + '" aria-label="사진 ' + (i + 1) + ' 보기"><img src="' + items[i].src + '" alt="" loading="lazy"></button>';
+      }
+      lbStrip.innerHTML = html;
+    }
+    lb.hidden = false;
+    lbOpen = true;
+    doc.body.classList.add('locked');
+    lbShow(idx);
+    if (lbClose && lbClose.focus) { try { lbClose.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function lbCloseFn() {
+    if (!lbOpen) return;
+    lbOpen = false;
+    if (lb) lb.hidden = true;
+    lbSetZoom(false);
+    lbItems = [];
+    if (lbStrip) lbStrip.innerHTML = '';
+    if (!doc.querySelector('.sheetbox.show')) doc.body.classList.remove('locked');
+  }
+
+  if (lb) {
+    if (lbClose) lbClose.addEventListener('click', lbCloseFn);
+    if (lbZoom) lbZoom.addEventListener('click', function () { lbSetZoom(!lbImg.classList.contains('zoomed')); });
+    if (lbPrev) lbPrev.addEventListener('click', function () { lbShow(lbIdx - 1); });
+    if (lbNext) lbNext.addEventListener('click', function () { lbShow(lbIdx + 1); });
+    if (lbStrip) {
+      lbStrip.addEventListener('click', function (ev) {
+        var el = ev.target;
+        while (el && el !== lbStrip) {
+          if (el.classList && el.classList.contains('lb-thumb')) { lbShow(parseInt(el.getAttribute('data-idx'), 10) || 0); return; }
+          el = el.parentNode;
+        }
+      });
+    }
+    if (lbImg) {
+      lbImg.addEventListener('click', function () { lbSetZoom(!lbImg.classList.contains('zoomed')); });
+    }
+    if (lbStage) {
+      var tsX = 0, tsY = 0, tsT = 0;
+      lbStage.addEventListener('touchstart', function (ev) {
+        if (ev.touches.length !== 1) return;
+        tsX = ev.touches[0].clientX; tsY = ev.touches[0].clientY; tsT = Date.now();
+      }, { passive: true });
+      lbStage.addEventListener('touchend', function (ev) {
+        if (lbImg.classList.contains('zoomed')) return;
+        if (ev.changedTouches.length !== 1) return;
+        var dx = ev.changedTouches[0].clientX - tsX;
+        var dy = ev.changedTouches[0].clientY - tsY;
+        if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - tsT < 600) {
+          lbShow(lbIdx + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+    }
+  }
+
+  function galleryItemsOf(sheet) {
+    var imgs = sheet.querySelectorAll('.gal-img');
+    var out = [];
+    for (var i = 0; i < imgs.length; i++) out.push({ src: imgs[i].getAttribute('src'), alt: imgs[i].getAttribute('alt') || '' });
+    return out;
+  }
+
+  function galleryIndex(sheet) {
+    var track = sheet.querySelector('.gal-track');
+    if (!track) return 0;
+    var w = track.clientWidth || 1;
+    var i = Math.round(track.scrollLeft / w);
+    return i < 0 ? 0 : i;
+  }
+
+  (function initGalleries() {
+    var sheets = doc.querySelectorAll('article.sheet[data-sheet]');
+    for (var s = 0; s < sheets.length; s++) {
+      (function (sheet) {
+        var track = sheet.querySelector('.gal-track');
+        var thumbsBox = sheet.querySelector('.gal-thumbs');
+        if (!track || !thumbsBox) return;
+        var thumbs = thumbsBox.querySelectorAll('.gal-thumb');
+        if (!thumbs.length) return;
+        var raf = false;
+
+        function syncThumbs() {
+          var idx = galleryIndex(sheet);
+          if (idx > thumbs.length - 1) idx = thumbs.length - 1;
+          for (var i = 0; i < thumbs.length; i++) thumbs[i].classList.toggle('is-on', i === idx);
+          var on = thumbs[idx];
+          if (on && thumbsBox.scrollWidth > thumbsBox.clientWidth) {
+            var target = on.offsetLeft - (thumbsBox.clientWidth - on.offsetWidth) / 2;
+            if (target < 0) target = 0;
+            if (Math.abs(thumbsBox.scrollLeft - target) > 20) thumbsBox.scrollLeft = target;
+          }
+        }
+
+        track.addEventListener('scroll', function () {
+          if (raf) return;
+          raf = true;
+          window.requestAnimationFrame(function () { raf = false; syncThumbs(); });
+        }, { passive: true });
+
+        thumbsBox.addEventListener('click', function (ev) {
+          var el = ev.target;
+          while (el && el !== thumbsBox) {
+            if (el.classList && el.classList.contains('gal-thumb')) {
+              var idx = parseInt(el.getAttribute('data-idx'), 10) || 0;
+              var left = idx * track.clientWidth;
+              if ('scrollBehavior' in doc.documentElement.style) track.scrollTo({ left: left, behavior: 'smooth' });
+              else track.scrollLeft = left;
+              return;
+            }
+            el = el.parentNode;
+          }
+        });
+
+        track.addEventListener('click', function (ev) {
+          var el = ev.target;
+          if (el && el.classList && el.classList.contains('gal-img')) {
+            lbOpenAt(galleryItemsOf(sheet), galleryIndex(sheet));
+          }
+        });
+
+        var expandBtn = sheet.querySelector('.gal-expand');
+        if (expandBtn) {
+          expandBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            lbOpenAt(galleryItemsOf(sheet), galleryIndex(sheet));
+          });
+        }
+      })(sheets[s]);
+    }
+  })();
+
+  /* ══ 3) 성능기록부 원본 뷰어 ══ */
+  var inspBox = doc.getElementById('inspBox');
+  var inspVeil = doc.getElementById('inspVeil');
+  var inspStage = doc.getElementById('inspStage');
+  var inspLead = doc.getElementById('inspLead');
+  var inspTitle = doc.getElementById('inspTitle');
+  var inspZoomBtn = doc.getElementById('inspZoom');
+  var inspOpen = false;
+
+  function inspApplyZoom(on) {
+    if (!inspStage) return;
+    var pages = inspStage.querySelectorAll('.insp-page');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.toggle('zoomed', !!on);
+    if (inspZoomBtn) {
+      inspZoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      inspZoomBtn.textContent = on ? '－ 원래대로' : '＋ 확대';
+    }
+    if (!on) { inspStage.scrollLeft = 0; inspStage.scrollTop = 0; }
+  }
+
+  function openInsp(demo, plate, name, date, pages) {
+    if (!inspBox || !inspStage) return;
+    var html = '';
+    for (var i = 1; i <= pages; i++) {
+      html += '<img class="insp-page" src="insp/' + demo + '/p' + i + '.jpg" alt="' + plate + ' ' + name + ' 성능기록부 원본 ' + i + '쪽" loading="eager" decoding="async">';
+    }
+    inspStage.innerHTML = html;
+    if (inspTitle) inspTitle.textContent = '성능기록부 원본';
+    if (inspLead) {
+      inspLead.textContent = plate + ' · ' + name + (date ? ' — ' + date + ' 점검 기준' : '') + ' (2쪽). 이미지를 누르면 확대됩니다.';
+    }
+    inspApplyZoom(false);
+    inspVeil.hidden = false;
+    inspBox.hidden = false;
+    inspBox.offsetWidth;
+    inspVeil.classList.add('show');
+    inspBox.classList.add('show');
+    inspOpen = true;
+    doc.body.classList.add('locked');
+    var cb = inspBox.querySelector('.sh-close');
+    if (cb && cb.focus) { try { cb.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function closeInsp() {
+    if (!inspOpen) return;
+    inspOpen = false;
+    inspVeil.classList.remove('show');
+    inspBox.classList.remove('show');
+    window.setTimeout(function () {
+      if (inspOpen) return;
+      inspVeil.hidden = true;
+      inspBox.hidden = true;
+      inspStage.innerHTML = '';
+      if (!doc.querySelector('.sheetbox.show') && !lbOpen) doc.body.classList.remove('locked');
+    }, 340);
+  }
+
+  doc.addEventListener('click', function (ev) {
+    var el = ev.target;
+    var guard = 0;
+    while (el && el !== doc && guard < 12) {
+      if (el.classList && el.classList.contains('insp-open')) {
+        openInsp(el.getAttribute('data-insp-open'), el.getAttribute('data-insp-plate') || '',
+                 el.getAttribute('data-insp-name') || '', el.getAttribute('data-insp-date') || '',
+                 parseInt(el.getAttribute('data-insp-pages'), 10) || 2);
+        return;
+      }
+      if (el.classList && el.classList.contains('insp-page')) {
+        var on = !el.classList.contains('zoomed');
+        inspApplyZoom(on);
+        return;
+      }
+      if (el.classList && (el.classList.contains('sh-close') || el === inspVeil) && inspBox && inspBox.contains(el)) {
+        closeInsp();
+        return;
+      }
+      if (el === inspVeil) { closeInsp(); return; }
+      el = el.parentNode;
+      guard++;
+    }
+  });
+  if (inspVeil) inspVeil.addEventListener('click', closeInsp);
+  if (inspZoomBtn) inspZoomBtn.addEventListener('click', function () {
+    var first = inspStage ? inspStage.querySelector('.insp-page') : null;
+    inspApplyZoom(!(first && first.classList.contains('zoomed')));
+  });
+
+  /* Esc: 라이트박스/성능기록부가 열려 있으면 그것만 닫는다 (theme.js의 Esc에 먼저 가로채기) */
+  window.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' || ev.key === 'Esc') {
+      if (lbOpen) { ev.preventDefault(); ev.stopPropagation(); lbCloseFn(); return; }
+      if (inspOpen) { ev.preventDefault(); ev.stopPropagation(); closeInsp(); return; }
+    }
+    if (lbOpen) {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); ev.stopPropagation(); lbShow(lbIdx - 1); }
+      else if (ev.key === 'ArrowRight') { ev.preventDefault(); ev.stopPropagation(); lbShow(lbIdx + 1); }
+      else if (ev.key === '+' || ev.key === '=') { ev.preventDefault(); ev.stopPropagation(); lbSetZoom(true); }
+      else if (ev.key === '-') { ev.preventDefault(); ev.stopPropagation(); lbSetZoom(false); }
+    }
+  }, true);
+})();

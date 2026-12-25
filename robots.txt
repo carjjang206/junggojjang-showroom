@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://carjjang206.github.io/junggojjang-showroom/sitemap.xml
