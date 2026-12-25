@@ -65,7 +65,7 @@ body[data-hall="imp"] button:focus-visible, body[data-hall="imp"] a:focus-visibl
 /* ══ 입구 게이트: LED 라이트 터널 위의 두 개의 문 ══ */
 .gate{position:relative; min-height:100dvh; display:flex; flex-direction:column; overflow:hidden;
   background:
-    linear-gradient(180deg, rgba(6,7,9,.28) 0%, rgba(6,7,9,.22) 42%, rgba(8,9,11,.62) 82%, var(--floor) 100%),
+    linear-gradient(180deg, rgba(6,7,9,.30) 0%, rgba(6,7,9,.26) 42%, rgba(8,9,11,.64) 82%, var(--floor) 100%),
     url(img/hero_tunnel_bg.png) center 38%/cover no-repeat;}
 .gate .sign{min-height:112px; flex:0 0 auto;}
 .gate-body{position:relative; z-index:3; flex:1 1 auto; min-height:0; width:100%; max-width:1040px; margin:0 auto; padding:10px 14px 12px; display:flex; flex-direction:column; gap:10px;}
