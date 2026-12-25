@@ -299,3 +299,65 @@
     }
   }, true);
 })();
+
+/* ══ 4) 2026-12-25 웹 업데이트: 보기 전환(⊞ 카드/☰ 리스트) · 자동 스크롤 · ↑ 맨 위로 ══ */
+(function () {
+  var doc = document;
+  var body = doc.body;
+  var KEY = 'jj_showroom_view';
+  var mq = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+
+  function defaultView() { return (mq && mq.matches) ? 'list' : 'card'; }
+  function readView() {
+    try { var v = localStorage.getItem(KEY); if (v === 'list' || v === 'card') return v; } catch (e) {}
+    return defaultView();
+  }
+  var vbtns = doc.querySelectorAll('.vbtn');
+  function applyView(v, save) {
+    if (v !== 'list' && v !== 'card') v = defaultView();
+    body.setAttribute('data-view', v);
+    for (var i = 0; i < vbtns.length; i++) {
+      var on = vbtns[i].getAttribute('data-view') === v;
+      vbtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      vbtns[i].classList.toggle('on', on);
+    }
+    if (save) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  }
+  applyView(readView(), false);
+  function scrollTop() {
+    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.scrollTo(0, 0); });
+    else window.scrollTo(0, 0);
+  }
+  for (var vi = 0; vi < vbtns.length; vi++) {
+    (function (b) {
+      b.addEventListener('click', function () { applyView(b.getAttribute('data-view'), true); scrollTop(); });
+    })(vbtns[vi]);
+  }
+  /* 모바일↔PC 폭이 바뀌면(저장값 없을 때만) 기본 보기 재적용 */
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', function () {
+      if (!doc.body.getAttribute('data-view') || !(function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } })()) applyView(defaultView(), false);
+    });
+  }
+
+  /* 탭·가격대·정렬·입구 진입 시 리스트 맨 위로 자동 스크롤 */
+  var triggers = doc.querySelectorAll('.itab, .pchip, .portal, #resetFilter');
+  for (var t = 0; t < triggers.length; t++) triggers[t].addEventListener('click', scrollTop);
+  var sortSel = doc.getElementById('sortSel');
+  if (sortSel) sortSel.addEventListener('change', scrollTop);
+
+  /* ↑ 맨 위로 — 스크롤 내렸을 때만 표시 */
+  var fabTop = doc.getElementById('fabTop');
+  function onScroll() {
+    if (!fabTop) return;
+    var y = window.pageYOffset || doc.documentElement.scrollTop || 0;
+    fabTop.classList.toggle('show', y > 380);
+  }
+  if (fabTop) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    fabTop.addEventListener('click', function () {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+    onScroll();
+  }
+})();

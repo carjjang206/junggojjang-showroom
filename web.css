@@ -127,3 +127,95 @@ a.quick{text-decoration:none}
   src:url('fonts/BarlowCondensed-500.ttf') format('truetype');}
 @font-face{font-family:'Barlow Condensed'; font-style:normal; font-weight:600 700; font-display:swap;
   src:url('fonts/BarlowCondensed-600.ttf') format('truetype');}
+
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-25 웹 업데이트
+   1) 전화문의 / 문자문의 2버튼(게이트 · 푸터 · 상세 시트) + 플로팅 원형 2버튼
+   2) 보기 전환(⊞ 카드 / ☰ 리스트) — 모바일 기본 = 가로 컴팩트 리스트
+   3) 모바일 카드 보기 = 2열 컴팩트 그리드
+   4) 상단 sticky 헤더(국산차 관) 글씨 잘림 수정
+   5) ↑ 맨 위로 플로팅 버튼(스크롤 시) · 하단 여백
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 1) 전화문의 / 문자문의 2버튼 ── */
+.gate-ask{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;}
+.gate-ask .gate-inq{min-height:52px; font-size:15px; border-radius:13px; padding:0 10px;}
+.gate-ask .ask-btn{grid-column:auto;}
+.foot-ask{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; max-width:420px; margin:14px auto 0;}
+.foot-ask .foot-inq{min-height:50px; border-radius:13px; font-size:14px; padding:0 10px;}
+.foot-ask .ask-btn{grid-column:auto;}
+.sh-act{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);}
+.sh-act .ask-btn{grid-column:auto;}
+.sh-act .cmp-toggle{min-height:48px; padding:0 10px;}
+
+/* ── 2) 보기 전환 토글 ── */
+.viewtoggle{display:inline-flex; gap:3px; padding:3px; border-radius:12px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); flex:0 0 auto;}
+.vbtn{min-height:36px; padding:0 9px; border-radius:9px; border:1px solid transparent; font-size:11.5px; font-weight:800; color:#cfd9da; display:inline-flex; align-items:center; gap:3px; white-space:nowrap; line-height:1;}
+.vbtn:active{transform:scale(.96)}
+.vbtn[aria-pressed="true"]{background:rgba(233,198,107,.22); border-color:var(--gold); color:#fff4d4;}
+body[data-hall="imp"] .vbtn[aria-pressed="true"]{background:rgba(99,216,231,.18); border-color:var(--cyan); color:#e2fbff;}
+.sortrow{flex-wrap:wrap; row-gap:6px;}
+
+/* ── 3) 리스트 보기: 가로 컴팩트 행 (모바일 기본 · used.tkc.kr 스타일) ── */
+body[data-view="list"] .bays{grid-template-columns:minmax(0,1fr); gap:8px;}
+body[data-view="list"] .bay{
+  display:grid; grid-template-columns:112px minmax(0,1fr); grid-template-rows:auto auto auto auto;
+  grid-template-areas:"shot plate" "shot name" "shot row" "shot sub";
+  align-items:center; column-gap:11px; row-gap:1px; padding:8px 10px 8px 8px; border-radius:12px;
+}
+body[data-view="list"] .bay-shot{grid-area:shot; width:112px; aspect-ratio:4/3; align-self:center;}
+body[data-view="list"] .bay-plate{grid-area:plate; justify-self:start; margin-top:0; font-size:15px; line-height:1.35;}
+body[data-view="list"] .bay-name{grid-area:name; font-size:14.5px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+body[data-view="list"] .bay-row{grid-area:row;}
+body[data-view="list"] .bay-price{font-size:22px;}
+body[data-view="list"] .bay-price.contract{font-size:15px;}
+body[data-view="list"] .bay-sub{grid-area:sub; font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+body[data-view="list"] .bay-type{left:4px; bottom:4px; font-size:10px; padding:0 5px; line-height:1.55;}
+body[data-view="list"] .bay-no{left:4px; top:4px; font-size:10.5px; padding:0 4px;}
+body[data-view="list"] .bay-contract{width:44px; height:52px; padding:0 0 11px; font-size:8.5px; top:2px; right:2px;}
+body[data-view="list"] .cmp-btn{min-height:34px; min-width:36px; padding:0 8px; font-size:11px;}
+body[data-view="list"] .cmp-btn .cmp-ico{font-size:11px;}
+@media (min-width:1024px){
+  body[data-view="list"] .bays{grid-template-columns:repeat(2, minmax(0,1fr));}
+}
+
+/* ── 4) 모바일 카드 보기: 2열 컴팩트 그리드 ── */
+@media (max-width:640px){
+  body[data-view="card"] .bays{grid-template-columns:repeat(2, minmax(0,1fr)); gap:9px;}
+  body[data-view="card"] .bay{padding:7px 7px 9px; gap:4px; border-radius:10px;}
+  body[data-view="card"] .bay-contract{width:50px; height:59px; padding:0 0 13px; font-size:9.5px; top:-3px; right:-3px;}
+  body[data-view="card"] .bay-plate{font-size:13.5px; padding:0 5px;}
+  body[data-view="card"] .bay-name{font-size:12.5px;}
+  body[data-view="card"] .bay-price{font-size:18px;}
+  body[data-view="card"] .bay-price.contract{font-size:13px;}
+  body[data-view="card"] .bay-sub{font-size:10.5px;}
+  body[data-view="card"] .bay-type{font-size:10px; padding:0 5px; left:4px; bottom:4px;}
+  body[data-view="card"] .bay-no{font-size:10.5px; left:4px; top:4px; padding:0 4px;}
+  body[data-view="card"] .cmp-btn{min-height:34px; min-width:36px; padding:0 8px; font-size:11px;}
+}
+
+/* ── 5) 상단 sticky 헤더: 관 제목 위쪽 잘림 수정 ── */
+.ibar{padding-top:calc(12px + env(safe-area-inset-top)); padding-bottom:10px;}
+.ibar-row{align-items:center; min-height:46px;}
+.ibar-title{line-height:1.55; padding:2px 0 1px;}
+
+/* ── 6) 우측 하단 플로팅: 전화·문자 원형 2버튼 + 맨 위로 ── */
+.fabwrap{position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:90;
+  display:flex; flex-direction:column; align-items:flex-end; gap:8px; pointer-events:none;}
+.fabwrap > *{pointer-events:auto;}
+.fabpair{display:flex; gap:8px;}
+.fab{width:52px; height:52px; border-radius:50%; display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+  text-decoration:none; font-size:10px; font-weight:800; line-height:1.05; letter-spacing:-.02em;
+  box-shadow:0 8px 20px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.05); border:1px solid transparent; -webkit-tap-highlight-color:transparent;}
+.fab:active{transform:scale(.94);}
+.fab-ico{font-size:17px; line-height:1; margin-bottom:1px;}
+.fab-tel{background:linear-gradient(180deg,#f3dc9a,#d9b355); color:#1d1604; border-color:#f7e6b4;}
+.fab-sms{background:rgba(10,21,18,.94); color:#e6fff3; border-color:rgba(80,200,150,.62); box-shadow:0 8px 20px rgba(0,0,0,.55), 0 0 14px rgba(31,138,102,.25);}
+.fab-top{width:42px; height:42px; background:rgba(10,21,18,.94); color:#f3e7c8; border-color:rgba(233,198,107,.55); font-size:17px; display:none;}
+.fab-top.show{display:inline-flex;}
+body.locked .fabwrap{display:none !important;}
+body[data-screen="inside"] .floor{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+body.has-cmp .foot{padding-bottom:calc(150px + env(safe-area-inset-bottom));}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom));}
+body.has-cmp .toast{bottom:calc(160px + env(safe-area-inset-bottom));}
