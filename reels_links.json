@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-26 01:30 KST",
+ "generated_at": "2026-12-26 01:42 KST",
  "note": "shorts/ 업로드 로그에서 차량번호 → 공개 영상 URL 매핑 (실제 업로드된 공개 URL만, 추측 없음)",
- "count": 41,
+ "count": 42,
  "cars": {
   "01노1074": {
    "instagram": "https://www.instagram.com/car._.jjang/reel/DhTGA8IlHSw/",
@@ -248,6 +248,11 @@
   "84보6261": {
    "instagram": "https://www.instagram.com/car._.jjang/reel/DhWMUoNonJw/",
    "youtube": "https://youtube.com/shorts/sewx4z7qyk4",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "87오6180": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhYNT6zk_bo/",
+   "youtube": "https://youtube.com/shorts/xMViRYBWwwI",
    "source": "shorts/yongga_batch_upload_log.md"
   }
  }
