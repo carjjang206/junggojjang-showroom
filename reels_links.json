@@ -1,0 +1,254 @@
+{
+ "generated_at": "2026-12-26 01:30 KST",
+ "note": "shorts/ 업로드 로그에서 차량번호 → 공개 영상 URL 매핑 (실제 업로드된 공개 URL만, 추측 없음)",
+ "count": 41,
+ "cars": {
+  "01노1074": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhTGA8IlHSw/",
+   "youtube": "https://youtube.com/shorts/c-jWftAAqwQ",
+   "source": "shorts/drama-series-01/upload_log.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "05거0873": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhTMu8LDwwu/",
+   "youtube": "https://youtube.com/shorts/RRbrMJSUHPM",
+   "source": "shorts/drama-series-01/upload_log.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "05마0521": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVmRjzmMzo/",
+   "youtube": "https://youtube.com/shorts/jKToFyQ1nyA",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "105어3856": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhSgmLUj9H9/",
+   "youtube": "https://youtube.com/shorts/i_CvpA4ZXPc",
+   "extra": {
+    "drama": {
+     "instagram": "https://www.instagram.com/car._.jjang/reel/DhTJSbfD3ts/",
+     "youtube": "https://youtube.com/shorts/tcC_jOLOmQg"
+    }
+   },
+   "source": "shorts/batch3_summary.md, shorts/drama-series-01/upload_log.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "109도5615": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhTJSbfD3ts/",
+   "youtube": "https://youtube.com/shorts/tcC_jOLOmQg",
+   "source": "shorts/drama-series-01/upload_log.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "117무5527": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhSHkZcIYmo/",
+   "youtube": "https://youtube.com/shorts/g7lbcqg-pjA",
+   "source": "shorts/117mu5527/summary.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "123무1571": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhSHKzNIByn/",
+   "youtube": "https://youtube.com/shorts/1fWaiUGDi04",
+   "source": "shorts/123mu1571/summary.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "125러1236": {
+   "instagram": "https://www.instagram.com/reel/DhXrW0hCIye/",
+   "youtube": "https://youtube.com/shorts/0-mjUcenXtE",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "127도6541": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVuxSUGfxY/",
+   "youtube": "https://youtube.com/shorts/jPiZAF6kCYw",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "151거1613": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhSH5AzIrPc/",
+   "youtube": "https://youtube.com/shorts/gqAz8ahHTvM",
+   "source": "shorts/151geo1613/summary.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "157고9729": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhSgaHVjOci/",
+   "youtube": "https://youtube.com/shorts/DBw-SBWL1IU",
+   "source": "shorts/batch3_summary.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "169모2345": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVfW4GARZy/",
+   "youtube": "https://youtube.com/shorts/BFrVj3nQBCY",
+   "extra": {
+    "drama": {
+     "instagram": "https://www.instagram.com/car._.jjang/reel/DhVKbSojm3Y/",
+     "youtube": "https://youtube.com/shorts/k8VfTz4vhxw"
+    }
+   },
+   "source": "shorts/jungpal6_v2_upload_log.md, shorts/drama-jungpal-01/upload_log.md"
+  },
+  "171어7368": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhSeueEIuUn/",
+   "youtube": "https://youtube.com/shorts/nCSmlZawFO4",
+   "source": "shorts/batch3_summary.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "185수9835": {
+   "instagram": "https://www.instagram.com/reel/DhYCz8CgLjI/",
+   "youtube": "https://youtube.com/shorts/4-p9gF0T6BI",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "195모7202": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhSfLrCI5qp/",
+   "youtube": "https://youtube.com/shorts/giPeQCMmFRw",
+   "source": "shorts/batch3_summary.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "214누5144": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhTOmggjHxR/",
+   "youtube": "https://youtube.com/shorts/bJ2uc9WdoVA",
+   "source": "shorts/drama-series-01/upload_log.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "22우7917": {
+   "instagram": "https://www.instagram.com/reel/DhYEc9Vgn6r/",
+   "youtube": "https://youtube.com/shorts/iEOaz5HBZL8",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "241다1218": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVaDHbjXJC/",
+   "youtube": "https://youtube.com/shorts/Bem-WdOlUY8",
+   "extra": {
+    "drama": {
+     "instagram": "https://www.instagram.com/car._.jjang/reel/DhUh9G9DrXX/",
+     "youtube": "https://youtube.com/shorts/TaWeM9jQ-I0"
+    }
+   },
+   "source": "shorts/jungpal6_v2_upload_log.md, shorts/drama-jungpal-01/upload_log.md"
+  },
+  "26가5299": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVwqXhnGcL/",
+   "youtube": "https://youtube.com/shorts/klRyHZgGGLw",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "271수7196": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhTHm3slOKV/",
+   "youtube": "https://youtube.com/shorts/1zVF6E-8n7s",
+   "source": "shorts/drama-series-01/upload_log.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "284가8970": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhSImsDINvm/",
+   "youtube": "https://youtube.com/shorts/fAw7i7femZU",
+   "source": "shorts/284ga8970/summary.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "286러8446": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVeHDBj5Jo/",
+   "youtube": "https://youtube.com/shorts/1RDlVD32nQc",
+   "extra": {
+    "drama": {
+     "instagram": "https://www.instagram.com/car._.jjang/reel/DhU-qmXgPx9/",
+     "youtube": "https://youtube.com/shorts/olYpCmNZt9I"
+    }
+   },
+   "source": "shorts/jungpal6_v2_upload_log.md, shorts/drama-jungpal-01/upload_log.md"
+  },
+  "324루1765": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhSIPn3o6AB/",
+   "youtube": "https://youtube.com/shorts/PTH8h4gq9AI",
+   "source": "shorts/324ru1765/summary.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "324모2231": {
+   "instagram": "https://www.instagram.com/reel/DhX5TaBiS68/",
+   "youtube": "https://youtube.com/shorts/3gakX3ktBmY",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "32라4726": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhWHJ-ZonBa/",
+   "youtube": "https://youtube.com/shorts/4Pu6ZYW4vI0",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "336부6749": {
+   "instagram": "https://www.instagram.com/reel/DhXxJs9DZIs/",
+   "youtube": "https://youtube.com/shorts/LBlKzQxMdw0",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "364부5183": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVc9umIRa-/",
+   "youtube": "https://youtube.com/shorts/PgDbqiHTvvA",
+   "extra": {
+    "drama": {
+     "instagram": "https://www.instagram.com/car._.jjang/reel/DhU0l3HjT0g/",
+     "youtube": "https://youtube.com/shorts/OZ7Oofve3Bs"
+    }
+   },
+   "source": "shorts/jungpal6_v2_upload_log.md, shorts/drama-jungpal-01/upload_log.md"
+  },
+  "364오5177": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhYJSrGCkGe/",
+   "youtube": "https://youtube.com/shorts/pERU90nrbcY",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "366무7844": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhSGy9IoE83/",
+   "youtube": "https://youtube.com/shorts/nlrrzlPkR6w",
+   "extra": {
+    "drama": {
+     "instagram": "https://www.instagram.com/car._.jjang/reel/DhTK_xvlBHJ/",
+     "youtube": "https://youtube.com/shorts/n1a5aPhiVzw"
+    }
+   },
+   "source": "shorts/366mu7844/summary.md, shorts/drama-series-01/upload_log.md, shorts/youtube_upload_log_2026-12-24.md"
+  },
+  "398러9515": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVbP4cCe1k/",
+   "youtube": "https://youtube.com/shorts/w8t6CP9aJ0Q",
+   "extra": {
+    "drama": {
+     "instagram": "https://www.instagram.com/car._.jjang/reel/DhUqqFOkwaP/",
+     "youtube": "https://youtube.com/shorts/eV8Pd63VJ-k"
+    }
+   },
+   "source": "shorts/jungpal6_v2_upload_log.md, shorts/drama-jungpal-01/upload_log.md"
+  },
+  "40로0796": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVolAQE3gx/",
+   "youtube": "https://youtube.com/shorts/PgkmLJHCU0I",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "47가2358": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVyr9ugnGs/",
+   "youtube": "https://youtube.com/shorts/_7-AGw5bQUk",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "48도3741": {
+   "instagram": "https://www.instagram.com/reel/DhWzB03o0SH/",
+   "youtube": "https://youtube.com/shorts/TQc51pyz170",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "51서0369": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhV6pBqjBuI/",
+   "youtube": "https://youtube.com/shorts/vrRpE3NYkEM",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "57노2120": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhVrOCyiXap/",
+   "youtube": "https://youtube.com/shorts/1xoit6293yA",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "62너6584": {
+   "instagram": "https://www.instagram.com/reel/DhYBa-NAOAD/",
+   "youtube": "https://youtube.com/shorts/540oLiegNbo",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "63더0890": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhV3YBcJTOb/",
+   "youtube": "https://youtube.com/shorts/scn_uHHdmOs",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "64수9363": {
+   "instagram": "https://www.instagram.com/reel/DhX8PPDCDkW/",
+   "youtube": "https://youtube.com/shorts/eXglqmKESwI",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "66오1925": {
+   "instagram": "https://www.instagram.com/reel/DhXt4gxiTpb/",
+   "youtube": "https://youtube.com/shorts/QDJAmTwl45E",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "69어0277": {
+   "instagram": "https://www.instagram.com/reel/DhX61i8Cq16/",
+   "youtube": "https://youtube.com/shorts/nIUSnZJwkNQ",
+   "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "84보6261": {
+   "instagram": "https://www.instagram.com/car._.jjang/reel/DhWMUoNonJw/",
+   "youtube": "https://youtube.com/shorts/sewx4z7qyk4",
+   "source": "shorts/yongga_batch_upload_log.md"
+  }
+ }
+}

@@ -341,7 +341,7 @@
   }
 
   /* 탭·가격대·정렬·입구 진입 시 리스트 맨 위로 자동 스크롤 */
-  var triggers = doc.querySelectorAll('.itab, .pchip, .portal, #resetFilter');
+  var triggers = doc.querySelectorAll('.itab, .fchip, .pchip, .portal, #resetFilter');
   for (var t = 0; t < triggers.length; t++) triggers[t].addEventListener('click', scrollTop);
   var sortSel = doc.getElementById('sortSel');
   if (sortSel) sortSel.addEventListener('change', scrollTop);

@@ -46,6 +46,7 @@
   var qInput = document.getElementById('q');
   var qClear = document.getElementById('qClear');
   var pchips = Array.prototype.slice.call(document.querySelectorAll('.pchip'));
+  var fchips = Array.prototype.slice.call(document.querySelectorAll('.fchip'));
   var sortSel = document.getElementById('sortSel');
   var sortCount = document.getElementById('sortCount');
   var currentPlate = null;
@@ -55,7 +56,7 @@
   var calcUIs = [];
 
   /* 화면 상태: 입구(gate) / 관 안(inside) + 검색·가격대·정렬 */
-  var state = { in: false, hall: 'kr', tab: 'all', q: '', price: 'all', sort: 'default' };
+  var state = { in: false, hall: 'kr', tab: 'all', q: '', price: 'all', sort: 'default', quick: '' };
 
   /* 비교 담기 — 이 기기 세션(sessionStorage)에만 저장. 보기 전용 링크에서도 동작 */
   var cmpSel = [];
@@ -156,6 +157,16 @@
     return true;
   }
 
+  function quickMatch(b, key){
+    var toks = ' ' + attr(b, 'data-quick') + ' ';
+    return toks.indexOf(' ' + key + ' ') !== -1;
+  }
+
+  function quickLabel(key){
+    var map = { hybrid: '하이브리드', ev: '전기차', gas: '가솔린', diesel: '디젤', awd: '4륜', nofault: '무사고' };
+    return map[key] || key;
+  }
+
   function priceLabel(key){
     if (key === 'p1') return '~1,000만';
     if (key === 'p2') return '1,000~2,000만';
@@ -210,7 +221,7 @@
       body.setAttribute('data-tab', 'all');
       return;
     }
-    var hall = state.hall, tab = state.tab, q = state.q, price = state.price, sort = state.sort;
+    var hall = state.hall, tab = state.tab, q = state.q, price = state.price, sort = state.sort, quick = state.quick;
     if (hall === 'imp' && tab === 'truck') { state.tab = 'all'; tab = 'all'; }
     var visible = 0;
     var list = [];
@@ -219,10 +230,11 @@
       var show = attr(b, 'data-hall') === hall && (tab === 'all' || attr(b, 'data-body') === tab);
       if (show && q !== '') show = attr(b, 'data-search').indexOf(q) !== -1;
       if (show && price !== 'all') show = priceMatch(b, price);
+      if (show && quick !== '') show = quickMatch(b, quick);
       b.hidden = !show;
       if (show) { visible++; list.push({ el: b, idx: i }); }
     }
-    var filtered = (q !== '' || price !== 'all');
+    var filtered = (q !== '' || price !== 'all' || quick !== '');
     var showStrips = (tab === 'all' && !filtered && sort === 'default');
     for (var s = 0; s < strips.length; s++) {
       strips[s].hidden = !(showStrips && attr(strips[s], 'data-hall') === hall);
@@ -255,6 +267,7 @@
       var parts = [];
       if (q !== '') parts.push('“' + (qInput ? qInput.value.replace(/^\s+|\s+$/g, '') : q) + '” 검색');
       if (price !== 'all') parts.push('가격 ' + priceLabel(price));
+      if (quick !== '') parts.push(quickLabel(quick));
       noteEl.textContent = parts.join(' · ');
       noteEl.hidden = false;
     } else {
@@ -266,13 +279,18 @@
       pchips[p].classList.toggle('on', pon);
       pchips[p].setAttribute('aria-pressed', pon ? 'true' : 'false');
     }
+    for (var f = 0; f < fchips.length; f++) {
+      var fon = fchips[f].getAttribute('data-quick') === quick;
+      fchips[f].classList.toggle('on', fon);
+      fchips[f].setAttribute('aria-pressed', fon ? 'true' : 'false');
+    }
     if (qClear) qClear.hidden = (q === '');
     if (sortSel && sortSel.value !== sort) sortSel.value = sort;
     emptyResult.hidden = !(visible === 0);
   }
 
   function enterHall(h){
-    state = { in: true, hall: h, tab: 'all', q: '', price: 'all', sort: 'default' };
+    state = { in: true, hall: h, tab: 'all', q: '', price: 'all', sort: 'default', quick: '' };
     if (qInput) qInput.value = '';
     if (sortSel) sortSel.value = 'default';
     render();
@@ -879,6 +897,15 @@
       });
     })(pchips[pc]);
   }
+  for (var fc = 0; fc < fchips.length; fc++) {
+    (function(chip){
+      chip.addEventListener('click', function(){
+        var key = chip.getAttribute('data-quick');
+        state.quick = (state.quick === key) ? '' : key;
+        render();
+      });
+    })(fchips[fc]);
+  }
   if (sortSel) {
     sortSel.addEventListener('change', function(){
       state.sort = sortSel.value;
@@ -890,6 +917,7 @@
       if (qInput) qInput.value = '';
       state.q = '';
       state.price = 'all';
+      state.quick = '';
       state.sort = 'default';
       if (sortSel) sortSel.value = 'default';
       render();
