@@ -1,4 +1,4 @@
-/* 중고짱 가상전시장 — 웹 전용 동작 (theme.js 위에 얹는 보강 스크립트)
+/* 중고짱 실매물 전시장 — 웹 전용 동작 (theme.js 위에 얹는 보강 스크립트)
    1) 문자(sms:) 링크에 차량 문의 문구를 기종별 구분자로 붙임
    2) 상세 시트 전량 갤러리: 썸네일 스트립 동기화 · 크게 보기(라이트박스)
    3) 성능기록부 원본 뷰어: 페이지 확대 · 닫기 · Esc 처리
@@ -367,8 +367,8 @@
   var doc = document;
   var SHARE_URL = 'https://carjjang206.github.io/junggojjang-showroom/';
   var DETAIL_BASE = SHARE_URL + 'detail/';
-  var SHARE_TITLE = '중고짱 가상전시장';
-  var SHARE_TEXT = '중고짱 가상전시장 — 실제 매물 실사 사진·가격·성능기록부를 한눈에'; 
+  var SHARE_TITLE = '중고짱 실매물 전시장';
+  var SHARE_TEXT = '중고짱 실매물 전시장 — 실사 사진·가격·성능기록부를 한눈에'; 
   var ADDR = '인천광역시 서해구 염곡로52, 206호';
   var toastEl = doc.getElementById('toast');
   var toastTimer = null;
@@ -447,8 +447,8 @@
     var carName = btn.getAttribute('data-car-name') || '';
     var url = carLinkOf(btn);
     var who = carName ? (carName + ' ' + plate) : '차량';
-    var title = who + ' | 중고짱 가상전시장';
-    var text = '중고짱 가상전시장 — ' + who + ' 실사 사진·가격·성능기록부';
+    var title = who + ' | 중고짱 실매물 전시장';
+    var text = '중고짱 실매물 전시장 — ' + who + ' 실사 사진·가격·성능기록부';
     if (navigator.share) {
       try {
         navigator.share({ title: title, text: text, url: url }).catch(function (err) {

@@ -1,4 +1,4 @@
-# 중고짱 가상전시장 — 외부 웹사이트 (web-showroom)
+# 중고짱 실매물 전시장 — 외부 웹사이트 (web-showroom)
 
 피클 미니앱(`mini-apps/junggojjang-showroom/`)과 **별개로 유지되는 완전 독립형 정적 웹사이트**입니다.
 피클 미니앱·`tmp/showroom/` 원본은 건드리지 않으며, 이 폴더만 GitHub Pages 등 정적 호스팅에 올리면 됩니다.
@@ -33,7 +33,7 @@ python3 web-showroom/build_web.py --force-media
 ## 2026-12-25 2차 웹 업데이트 메모
 - 차량별 딥링크: `https://carjjang206.github.io/junggojjang-showroom/?car=324모2231` → 해당 관 자동 입장 + 상세 시트 즉시 열림(시트를 열면 주소창에 `?car=` 유지, 닫으면 제거). `?car=` 는 차량번호(공백 무시)·slug 둘 다 허용. 없는 차량은 안내 토스트 후 파라미터 정리
 - 상세 시트 상단에 `🔗 이 차 링크 복사` 버튼: `navigator.share` 지원 시 공유 시트, 아니면 클립보드 복사 + 토스트 `🔗 이 차 링크를 복사했어요`. 복사되는 링크는 카톡 미리보기가 뜨는 `detail/{slug}.html`
-- SEO: `index.html` title `중고짱 가상전시장 · 국산·수입 실매물 176대 | 인천 중고차`, JSON-LD `AutoDealer` + `ItemList`(176대 `Car`: 차명·연식·주행거리·가격·`?car=` URL·대표사진), `sitemap.xml` 353 URL(lastmod 빌드일), `robots.txt` Sitemap 유지
+- SEO: `index.html` title `중고짱 실매물 전시장 · 국산·수입 176대 | 인천 중고차`, JSON-LD `AutoDealer` + `ItemList`(176대 `Car`: 차명·연식·주행거리·가격·`?car=` URL·대표사진), `sitemap.xml` 353 URL(lastmod 빌드일), `robots.txt` Sitemap 유지
 - 특장 메모 반영: `143루5868`(의전·패밀리 특장 개조 · 2,785만 원 상당 특장 패키지 · 32인치 스마트TV · 리무진시트), `76다6974`(특장차량 · 11인승 구조변경 완료) → detail description·keywords·JSON-LD 반영
 - 카톡 1:1 오픈채팅 `https://open.kakao.com/o/s5chj22i` 버튼 추가: 게이트 중단 액션 바(모바일 2+1 / PC 3열), 상세 시트 하단(2×2 → 520px~ 4열), 우측 하단 플로팅 원형(전화·문자 위, `#FEE500`). 푸터 v4 는 변경 없음(중복 없음)
 
