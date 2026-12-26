@@ -164,7 +164,7 @@ body[data-hall="imp"] .fchip.on{background:rgba(201,206,212,.22); border-color:v
 .sb::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.9; flex:0 0 auto;}
 .sb.ok{background:var(--ok-dim); border-color:var(--ok-line); color:#8CE6AE;}
 .sb.ok2{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.2); color:#D4D8DD;}
-.sb.warn{background:var(--warn-dim); border-color:var(--warn-line); color:#FFC773;}
+.sb.warn{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.2); color:#D4D8DD;}
 .sb.bad{background:var(--bad-dim); border-color:var(--bad-line); color:#FF8B87;}
 
 /* ── 상세 시트: 실제 영상 보기 미니 버튼 (인스타 릴스 · 유튜브 쇼츠) ── */
@@ -174,7 +174,7 @@ body[data-hall="imp"] .fchip.on{background:rgba(201,206,212,.22); border-color:v
   font-size:12.5px; font-weight:800; letter-spacing:.01em; text-decoration:none; color:var(--ink);
   background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.22); white-space:nowrap;}
 .vmini:active{transform:scale(.96)}
-.vmini.ig{border-color:var(--red-line); background:var(--red-dim); color:#fff;}
+.vmini.ig{border-color:rgba(255,255,255,.26); background:rgba(255,255,255,.07); color:var(--ink);}
 .vmini.yt{border-color:rgba(255,255,255,.26);}
 .vmini .vm-ico{font-size:12px; line-height:1;}
 
