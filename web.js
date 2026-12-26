@@ -582,3 +582,56 @@
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', openFromUrl);
   else openFromUrl();
 })();
+
+/* ══ 7) 2026-12-27 관 전환 스위처(국산차 ↔ 수입차) — 관 안 상단 바에서 바로 전환 ══ */
+(function () {
+  var doc = document;
+  var body = doc.body;
+  var swBox = doc.getElementById('zoneSwitch');
+  if (!swBox) return;
+  var sws = swBox.querySelectorAll('.zsw');
+
+  function syncZsw() {
+    var hall = body.getAttribute('data-hall') || 'kr';
+    var insideNow = body.getAttribute('data-screen') === 'inside';
+    for (var i = 0; i < sws.length; i++) {
+      var on = insideNow && sws[i].getAttribute('data-enter') === hall;
+      sws[i].classList.toggle('on', on);
+      sws[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function switchHall(hall) {
+    if (hall !== 'kr' && hall !== 'imp') return;
+    /* 입구의 같은 관 문을 누른 것과 동일하게 동작: 필터 초기화 · 맨 위로 · 상태 동기화 */
+    var portal = doc.querySelector('.portal[data-enter="' + hall + '"]');
+    if (!portal) return;
+    portal.click();
+    /* 차량 딥링크(?car=) 파라미터가 남아 있으면 제거 */
+    try {
+      var u = new URL(window.location.href);
+      if (u.searchParams.has('car')) {
+        u.searchParams.delete('car');
+        var q = u.searchParams.toString();
+        window.history.replaceState(window.history.state, '', u.pathname + (q ? '?' + q : '') + u.hash);
+      }
+    } catch (e) {}
+    syncZsw();
+  }
+
+  for (var i = 0; i < sws.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function (ev) {
+        if (ev) ev.preventDefault();
+        var hall = btn.getAttribute('data-enter');
+        if (body.getAttribute('data-screen') === 'inside' && body.getAttribute('data-hall') === hall) return;
+        switchHall(hall);
+      });
+    })(sws[i]);
+  }
+
+  if (window.MutationObserver) {
+    new MutationObserver(syncZsw).observe(body, { attributes: true, attributeFilter: ['data-hall', 'data-screen'] });
+  }
+  syncZsw();
+})();
