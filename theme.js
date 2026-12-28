@@ -1,6 +1,11 @@
 
 (function(){
-  var COUNTS = {"kr": {"all": 429, "sedan": 150, "suv": 237, "truck": 42}, "imp": {"all": 204, "sedan": 108, "suv": 95, "truck": 1}};
+  /* 2026-12-28 차종(경·소형/세단/SUV·RV/화물·승합) + 제조사 2줄 필터 — 대수·선택 상태는 DOM(.bay)에서 실시간 계산 */
+  var BODY_LABELS = { all: '전체', light: '경·소형', sedan: '세단', suvr: 'SUV·RV', truck: '화물·승합' };
+  var BRAND_LABELS = {
+    kr: { all: '전체', hyundai: '현대', kia: '기아', genesis: '제네시스', chevrolet: '쉐보레', renault: '르노', kgm: 'KGM' },
+    imp: { all: '전체', benz: '벤츠', bmw: 'BMW', audi: '아우디', vw: '폭스바겐', porsche: '포르쉐', tesla: '테슬라', etc: '기타' }
+  };
   var CMP_KEY = 'jj_showroom_cmp_v1';
   var body = document.body;
   var gate = document.getElementById('gate');
@@ -8,14 +13,42 @@
   var backBtn = document.getElementById('backGate');
   var titleEl = document.getElementById('ibarTitle');
   var countEl = document.getElementById('ibarCount');
-  var tabsBox = document.getElementById('hallTabs');
-  var itabs = Array.prototype.slice.call(document.querySelectorAll('.itab'));
-  var truckTab = null;
-  for (var ti = 0; ti < itabs.length; ti++) {
-    if (itabs[ti].getAttribute('data-tab') === 'truck') truckTab = itabs[ti];
-  }
+  var bodyChips = Array.prototype.slice.call(document.querySelectorAll('.hchip[data-body-chip]'));
+  var brandChips = Array.prototype.slice.call(document.querySelectorAll('.hchip[data-brand-chip]'));
   var noteEl = document.getElementById('ibarNote');
   var bays = Array.prototype.slice.call(document.querySelectorAll('.bay'));
+  /* 차종·제조사 분류 캐시 — .bay 의 data-type/data-body/data-name 에서 1회 계산 */
+  var bayCat = [], bayBrandKr = [], bayBrandImp = [];
+  (function(){
+    for (var mi = 0; mi < bays.length; mi++) {
+      var ty = bays[mi].getAttribute('data-type') || '';
+      var bdy = bays[mi].getAttribute('data-body') || '';
+      var cat = 'etc';
+      if (ty === '경차') cat = 'light';
+      else if (bdy === 'sedan') cat = 'sedan';
+      else if (bdy === 'suv') cat = 'suvr';
+      else if (bdy === 'truck') cat = 'truck';
+      bayCat[mi] = cat;
+      var nm = bays[mi].getAttribute('data-name') || '';
+      var krb = 'etc';
+      if (nm.indexOf('현대') === 0) krb = 'hyundai';
+      else if (nm.indexOf('기아') === 0) krb = 'kia';
+      else if (nm.indexOf('제네시스') === 0) krb = 'genesis';
+      else if (nm.indexOf('쉐보레') === 0) krb = 'chevrolet';
+      else if (nm.indexOf('르노') === 0) krb = 'renault';
+      else if (nm.indexOf('KG') === 0) krb = 'kgm';
+      bayBrandKr[mi] = krb;
+      var impb = 'etc';
+      if (nm.indexOf('벤츠') === 0 || nm.indexOf('메르세데스') === 0) impb = 'benz';
+      else if (nm.indexOf('BMW') === 0) impb = 'bmw';
+      else if (nm.indexOf('아우디') === 0) impb = 'audi';
+      else if (nm.indexOf('폭스바겐') === 0) impb = 'vw';
+      else if (nm.indexOf('포르쉐') === 0) impb = 'porsche';
+      else if (nm.indexOf('테슬라') === 0) impb = 'tesla';
+      bayBrandImp[mi] = impb;
+    }
+  })();
+  function brandKeyAt(i, hall){ return hall === 'kr' ? bayBrandKr[i] : bayBrandImp[i]; }
   var bayMap = {};
   for (var bi = 0; bi < bays.length; bi++) {
     bayMap[bays[bi].getAttribute('data-plate')] = bays[bi];
@@ -56,7 +89,7 @@
   var calcUIs = [];
 
   /* 화면 상태: 입구(gate) / 관 안(inside) + 검색·가격대·정렬 */
-  var state = { in: false, hall: 'kr', tab: 'all', q: '', price: 'all', sort: 'default', quick: '' };
+  var state = { in: false, hall: 'kr', tab: 'all', brand: 'all', q: '', price: 'all', sort: 'default', quick: '' };
 
   /* 비교 담기 — 이 기기 세션(sessionStorage)에만 저장. 보기 전용 링크에서도 동작 */
   var cmpSel = [];
@@ -221,23 +254,36 @@
       body.setAttribute('data-tab', 'all');
       return;
     }
-    var hall = state.hall, tab = state.tab, q = state.q, price = state.price, sort = state.sort, quick = state.quick;
-    if (hall === 'imp' && tab === 'truck') { state.tab = 'all'; tab = 'all'; }
+    var hall = state.hall, tab = state.tab, brand = state.brand, q = state.q, price = state.price, sort = state.sort, quick = state.quick;
+
+    /* 현재 관 + 차종·제조사 + 검색·가격대·퀵 필터 전부 만족하는지 */
+    function baseMatch(i, cat, br){
+      var b = bays[i];
+      if (attr(b, 'data-hall') !== hall) return false;
+      if (cat !== 'all' && bayCat[i] !== cat) return false;
+      if (br !== 'all' && brandKeyAt(i, hall) !== br) return false;
+      if (q !== '' && attr(b, 'data-search').indexOf(q) === -1) return false;
+      if (price !== 'all' && !priceMatch(b, price)) return false;
+      if (quick !== '' && !quickMatch(b, quick)) return false;
+      return true;
+    }
+
     var visible = 0;
     var list = [];
+    var catCount = { light: 0, sedan: 0, suvr: 0, truck: 0 };
     for (var i = 0; i < bays.length; i++) {
       var b = bays[i];
-      var show = attr(b, 'data-hall') === hall && (tab === 'all' || attr(b, 'data-body') === tab);
-      if (show && q !== '') show = attr(b, 'data-search').indexOf(q) !== -1;
-      if (show && price !== 'all') show = priceMatch(b, price);
-      if (show && quick !== '') show = quickMatch(b, quick);
+      var show = baseMatch(i, tab, brand);
       b.hidden = !show;
       if (show) { visible++; list.push({ el: b, idx: i }); }
+      if (attr(b, 'data-hall') === hall && catCount[bayCat[i]] != null) catCount[bayCat[i]]++;
     }
-    var filtered = (q !== '' || price !== 'all' || quick !== '');
-    var showStrips = (tab === 'all' && !filtered && sort === 'default');
+    var filtered = (tab !== 'all' || brand !== 'all' || q !== '' || price !== 'all' || quick !== '');
+    var showStrips = (tab === 'all' && brand === 'all' && q === '' && price === 'all' && quick === '' && sort === 'default');
     for (var s = 0; s < strips.length; s++) {
+      var sc = attr(strips[s], 'data-strip-cat');
       strips[s].hidden = !(showStrips && attr(strips[s], 'data-hall') === hall);
+      if (sc && catCount[sc] != null) strips[s].textContent = BODY_LABELS[sc] + ' · ' + catCount[sc] + '대';
     }
     if (sort !== 'default') {
       sortList(list, sort);
@@ -249,22 +295,46 @@
     body.setAttribute('data-hall', hall);
     body.setAttribute('data-tab', tab);
     titleEl.textContent = (hall === 'kr') ? '국산차 관' : '수입차 관';
-    if (truckTab) truckTab.hidden = (hall !== 'kr');
-    if (tabsBox && tabsBox.classList) tabsBox.classList.toggle('four', hall === 'kr');
-    var c = COUNTS[hall];
-    for (var t = 0; t < itabs.length; t++) {
-      var key = itabs[t].getAttribute('data-tab');
-      var nn = itabs[t].querySelector('.n');
-      if (nn) nn.textContent = String(c[key] == null ? 0 : c[key]);
-      var on = (key === tab);
-      itabs[t].classList.toggle('on', on);
-      itabs[t].setAttribute('aria-pressed', on ? 'true' : 'false');
+
+    /* 1줄 차종 칩: 대수 = 지금 선택된 제조사 + 검색·가격·퀵 필터를 만족하는 실제 카드 수 */
+    for (var bc = 0; bc < bodyChips.length; bc++) {
+      var bcat = bodyChips[bc].getAttribute('data-body-chip');
+      var bcnt = 0;
+      for (var i2 = 0; i2 < bays.length; i2++) if (baseMatch(i2, bcat, brand)) bcnt++;
+      var bn = bodyChips[bc].querySelector('.n');
+      if (bn) bn.textContent = String(bcnt);
+      var bon = (bcat === tab);
+      bodyChips[bc].classList.toggle('on', bon);
+      bodyChips[bc].setAttribute('aria-pressed', bon ? 'true' : 'false');
+      var bOK = bon || bcnt > 0;
+      bodyChips[bc].classList.toggle('zero', !bOK);
+      bodyChips[bc].disabled = !bOK;
+    }
+    /* 2줄 제조사 칩: 현재 관의 줄만 표시 · 대수 = 지금 선택된 차종 + 검색·가격·퀵 필터를 만족하는 실제 카드 수 */
+    for (var bri = 0; bri < brandChips.length; bri++) {
+      var chip = brandChips[bri];
+      var chHall = chip.getAttribute('data-brand-hall');
+      chip.hidden = (chHall !== hall);
+      if (chHall !== hall) continue;
+      var bkey = chip.getAttribute('data-brand-chip');
+      var bcc = 0;
+      for (var i3 = 0; i3 < bays.length; i3++) if (baseMatch(i3, tab, bkey)) bcc++;
+      var cn = chip.querySelector('.n');
+      if (cn) cn.textContent = String(bcc);
+      var con = (bkey === brand);
+      chip.classList.toggle('on', con);
+      chip.setAttribute('aria-pressed', con ? 'true' : 'false');
+      var cOK = con || bcc > 0;
+      chip.classList.toggle('zero', !cOK);
+      chip.disabled = !cOK;
     }
     countEl.textContent = visible + '대';
     if (sortCount) sortCount.textContent = visible + '대';
 
     if (filtered) {
       var parts = [];
+      if (tab !== 'all') parts.push('차종 ' + (BODY_LABELS[tab] || tab));
+      if (brand !== 'all') parts.push('제조사 ' + ((BRAND_LABELS[hall] && BRAND_LABELS[hall][brand]) || brand));
       if (q !== '') parts.push('“' + (qInput ? qInput.value.replace(/^\s+|\s+$/g, '') : q) + '” 검색');
       if (price !== 'all') parts.push('가격 ' + priceLabel(price));
       if (quick !== '') parts.push(quickLabel(quick));
@@ -290,7 +360,7 @@
   }
 
   function enterHall(h){
-    state = { in: true, hall: h, tab: 'all', q: '', price: 'all', sort: 'default', quick: '' };
+    state = { in: true, hall: h, tab: 'all', brand: 'all', q: '', price: 'all', sort: 'default', quick: '' };
     if (qInput) qInput.value = '';
     if (sortSel) sortSel.value = 'default';
     render();
@@ -301,6 +371,13 @@
   function setTab(t){
     if (!state.in || state.tab === t) return;
     state.tab = t;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function setBrand(b){
+    if (!state.in || state.brand === b) return;
+    state.brand = b;
     render();
     window.scrollTo(0, 0);
   }
@@ -917,6 +994,8 @@
     resetFilterBtn.addEventListener('click', function(){
       if (qInput) qInput.value = '';
       state.q = '';
+      state.tab = 'all';
+      state.brand = 'all';
       state.price = 'all';
       state.quick = '';
       state.sort = 'default';
@@ -928,13 +1007,21 @@
 
   backBtn.addEventListener('click', backToGate);
 
-  for (var t = 0; t < itabs.length; t++) {
-    (function(tab){
-      tab.addEventListener('click', function(ev){
-        setTab(tab.getAttribute('data-tab'));
+  for (var bci = 0; bci < bodyChips.length; bci++) {
+    (function(chip){
+      chip.addEventListener('click', function(ev){
+        setTab(chip.getAttribute('data-body-chip'));
         if (ev && ev.detail > 0) blurActive();
       });
-    })(itabs[t]);
+    })(bodyChips[bci]);
+  }
+  for (var bri2 = 0; bri2 < brandChips.length; bri2++) {
+    (function(chip){
+      chip.addEventListener('click', function(ev){
+        setBrand(chip.getAttribute('data-brand-chip'));
+        if (ev && ev.detail > 0) blurActive();
+      });
+    })(brandChips[bri2]);
   }
 
   veil.addEventListener('click', closeSheet);

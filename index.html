@@ -207,11 +207,37 @@
       </div>
       <div class="ibar-cnt" id="ibarCount">429대</div>
     </div>
-    <div class="itabs four" id="hallTabs" role="group" aria-label="차종 분류">
-      <button class="itab on" type="button" data-tab="all" aria-pressed="true">전체 <span class="n" data-count="all">429</span></button>
-      <button class="itab" type="button" data-tab="sedan" aria-pressed="false">세단 <span class="n" data-count="sedan">150</span></button>
-      <button class="itab" type="button" data-tab="suv" aria-pressed="false">SUV <span class="n" data-count="suv">237</span></button>
-      <button class="itab itab-truck" type="button" data-tab="truck" aria-pressed="false">화물/승합 <span class="n" data-count="truck">42</span></button>
+    <div class="fShelf" id="filterShelf">
+      <div class="frow">
+        <span class="frow-k" aria-hidden="true">차종</span>
+        <div class="frow-chips" id="bodyChips" role="group" aria-label="차종 필터">
+          <button class="hchip on" type="button" data-body-chip="all" aria-pressed="true">전체 <span class="n">429</span></button>
+          <button class="hchip" type="button" data-body-chip="light" aria-pressed="false">경·소형 <span class="n">18</span></button>
+          <button class="hchip" type="button" data-body-chip="sedan" aria-pressed="false">세단 <span class="n">150</span></button>
+          <button class="hchip" type="button" data-body-chip="suvr" aria-pressed="false">SUV·RV <span class="n">219</span></button>
+          <button class="hchip" type="button" data-body-chip="truck" aria-pressed="false">화물·승합 <span class="n">42</span></button>
+        </div>
+      </div>
+      <div class="frow">
+        <span class="frow-k" aria-hidden="true">제조사</span>
+        <div class="frow-chips" id="brandChips" role="group" aria-label="제조사 필터">
+          <button class="hchip on" type="button" data-brand-hall="kr" data-brand-chip="all" aria-pressed="true">전체 <span class="n">429</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="hyundai" aria-pressed="false">현대 <span class="n">149</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="kia" aria-pressed="false">기아 <span class="n">167</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="genesis" aria-pressed="false">제네시스 <span class="n">48</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="chevrolet" aria-pressed="false">쉐보레 <span class="n">21</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="renault" aria-pressed="false">르노 <span class="n">18</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="kgm" aria-pressed="false">KGM <span class="n">26</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="all" aria-pressed="true" hidden>전체 <span class="n">204</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="benz" aria-pressed="false" hidden>벤츠 <span class="n">41</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="bmw" aria-pressed="false" hidden>BMW <span class="n">43</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="audi" aria-pressed="false" hidden>아우디 <span class="n">26</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="vw" aria-pressed="false" hidden>폭스바겐 <span class="n">15</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="porsche" aria-pressed="false" hidden>포르쉐 <span class="n">1</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="tesla" aria-pressed="false" hidden>테슬라 <span class="n">4</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="etc" aria-pressed="false" hidden>기타 <span class="n">74</span></button>
+        </div>
+      </div>
     </div>
     <p class="ibar-note" id="ibarNote" aria-live="polite" hidden></p>
   </div>
@@ -260,7 +286,7 @@
 
     <div class="bays">
         
-        <div class="group-strip" data-strip data-hall="kr">세단 · 150대</div>
+        <div class="group-strip" data-strip data-hall="kr" data-strip-cat="sedan">세단 · 150대</div>
         <div class="bay" role="button" tabindex="0" data-plate="304오5861" data-slug="6111501722" data-hall="kr" data-body="sedan" data-name="제네시스 신형 G90" data-year="2023년식" data-yymm="2023-05" data-km="22936" data-price="7950" data-contract="0" data-fuel="가솔린" data-gear="오토" data-seat="블랙 시트" data-type="세단" data-quick="gas awd nofault" data-search="304오5861 제네시스 신형 g90 제네시스 신형 g90 3.5 터보 esc awd lwb 기본형 제네시스 신형 g90 3.5 터보 esc awd lwb 기본형 가솔린 블랙 시트 2023년식 세단 세단 국산차" aria-label="304오5861 제네시스 신형 G90 상세 열기">
           <span class="bay-shot">
             <div class="bay-crop" role="img" aria-label="제네시스 신형 G90 실사 사진" style="background-image:url('https://pub-8e9acdb29c514edb857ddd4637a873f1.r2.dev/photos/6111501722/R1.jpg');background-size:cover;background-position:center"></div>
@@ -2724,7 +2750,7 @@
           <span class="bay-sub">2011년식(12년형) · 121,915km</span>
         </div>
         
-        <div class="group-strip" data-strip data-hall="kr">SUV · 237대</div>
+        <div class="group-strip" data-strip data-hall="kr" data-strip-cat="suvr">SUV·RV · 219대</div>
         <div class="bay" role="button" tabindex="0" data-plate="110머7202" data-slug="6111501422" data-hall="kr" data-body="suv" data-name="기아 더 뉴카니발 하이브리드(KA4)" data-year="2024년식(25년형)" data-yymm="2024-11" data-km="84577" data-price="5400" data-contract="0" data-fuel="하이브리드" data-gear="오토" data-seat="베이지 시트" data-type="SUV · 패밀리 MPV" data-quick="hybrid nofault" data-search="110머7202 기아 더 뉴카니발 하이브리드(ka4) 기아 더 뉴카니발 하이브리드(ka4) 하이리무진 특장 기타 기아 더 뉴카니발 하이브리드(ka4) 하이리무진 특장 기타 하이브리드 베이지 시트 2024년식(25년형) suv · 패밀리 mpv suv · 패밀리 mpv 국산차" aria-label="110머7202 기아 더 뉴카니발 하이브리드(KA4) 상세 열기">
           <span class="bay-shot">
             <div class="bay-crop" role="img" aria-label="기아 더 뉴카니발 하이브리드(KA4) 실사 사진" style="background-image:url('img/showroom_83.jpg');background-position:0% 33.33%"></div>
@@ -6615,7 +6641,7 @@
           <span class="bay-sub">2018년식 · 84,811km</span>
         </div>
         
-        <div class="group-strip" data-strip data-hall="kr">화물/승합 · 42대</div>
+        <div class="group-strip" data-strip data-hall="kr" data-strip-cat="truck">화물·승합 · 42대</div>
         <div class="bay" role="button" tabindex="0" data-plate="151무1466" data-slug="6091502052" data-hall="kr" data-body="truck" data-name="현대 스타리아" data-year="2022년식" data-yymm="2022-06" data-km="36880" data-price="3320" data-contract="0" data-fuel="디젤" data-gear="오토" data-seat="베이지 시트" data-type="승합" data-quick="diesel nofault" data-search="151무1466 현대 스타리아 현대 스타리아 2.2 디젤 라운지 9인승 2wd 인스퍼레이션 현대 스타리아 2.2 디젤 라운지 9인승 2wd 인스퍼레이션 디젤 베이지 시트 2022년식 승합 승합 국산차" aria-label="151무1466 현대 스타리아 상세 열기">
           <span class="bay-shot">
             <div class="bay-crop" role="img" aria-label="현대 스타리아 실사 사진" style="background-image:url('https://pub-8e9acdb29c514edb857ddd4637a873f1.r2.dev/photos/6091502052/R1.jpg');background-size:cover;background-position:center"></div>
@@ -7297,7 +7323,7 @@
           <span class="bay-sub">2020년식 · 57,754km</span>
         </div>
         
-        <div class="group-strip" data-strip data-hall="imp">세단 · 108대</div>
+        <div class="group-strip" data-strip data-hall="imp" data-strip-cat="sedan">세단 · 108대</div>
         <div class="bay" role="button" tabindex="0" data-plate="364부5183" data-slug="6121501215" data-hall="imp" data-body="sedan" data-name="메르세데스-마이바흐 S클래스" data-year="2022년식" data-yymm="2022-01" data-km="112248" data-price="9150" data-contract="0" data-fuel="가솔린" data-gear="오토" data-seat="블랙 시트" data-type="세단" data-quick="gas awd nofault" data-search="364부5183 메르세데스-마이바흐 s클래스 메르세데스-마이바흐 s클래스 벤츠 s클래스(7세대) 마이바흐 s580 4매틱 가솔린 블랙 시트 2022년식 세단 세단 수입차" aria-label="364부5183 메르세데스-마이바흐 S클래스 상세 열기">
           <span class="bay-shot">
             <div class="bay-crop" role="img" aria-label="메르세데스-마이바흐 S클래스 실사 사진" style="background-image:url('img/showroom_25.jpg');background-position:0% 100%"></div>
@@ -9035,7 +9061,7 @@
           <span class="bay-sub">2013년식 · 84,383km</span>
         </div>
         
-        <div class="group-strip" data-strip data-hall="imp">SUV · 95대</div>
+        <div class="group-strip" data-strip data-hall="imp" data-strip-cat="suvr">SUV·RV · 95대</div>
         <div class="bay" role="button" tabindex="0" data-plate="169모2345" data-slug="6121501372" data-hall="imp" data-body="suv" data-name="람보르기니 우루스" data-year="2022년식" data-yymm="2022-09" data-km="41210" data-price="22900" data-contract="0" data-fuel="가솔린" data-gear="오토" data-seat="블랙/그린 시트" data-type="SUV" data-quick="gas nofault" data-search="169모2345 람보르기니 우루스 람보르기니 우루스 람보르기니 우루스 4.0 v8 가솔린 블랙/그린 시트 2022년식 suv suv 수입차" aria-label="169모2345 람보르기니 우루스 상세 열기">
           <span class="bay-shot">
             <div class="bay-crop" role="img" aria-label="람보르기니 우루스 실사 사진" style="background-image:url('img/showroom_36.jpg');background-position:0% 0%"></div>
@@ -10566,7 +10592,7 @@
           <span class="bay-sub">2020년식 · 36,610km</span>
         </div>
         
-        <div class="group-strip" data-strip data-hall="imp">화물/승합 · 1대</div>
+        <div class="group-strip" data-strip data-hall="imp" data-strip-cat="truck">화물·승합 · 1대</div>
         <div class="bay" role="button" tabindex="0" data-plate="70너9990" data-slug="4051501447" data-hall="imp" data-body="truck" data-name="포드 트랜짓 캠핑카" data-year="2018년식(17년형)" data-yymm="2018-04" data-km="35680" data-price="4390" data-contract="0" data-fuel="가솔린" data-gear="오토" data-seat="라이트 그레이 시트" data-type="승합" data-quick="gas nofault" data-search="70너9990 포드 트랜짓 캠핑카 포드 트랜짓 캠핑카 코치멘 포드 트랜짓 캠핑카 코치멘 가솔린 라이트 그레이 시트 2018년식(17년형) 승합 승합 수입차" aria-label="70너9990 포드 트랜짓 캠핑카 상세 열기">
           <span class="bay-shot">
             <div class="bay-crop" role="img" aria-label="포드 트랜짓 캠핑카 실사 사진" style="background-image:url('img/showroom_99.jpg');background-position:0% 0%"></div>
