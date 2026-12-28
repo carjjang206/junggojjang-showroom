@@ -222,7 +222,8 @@
     if (!inspBox || !inspStage) return;
     var html = '';
     for (var i = 1; i <= pages; i++) {
-      html += '<img class="insp-page" src="insp/' + demo + '/p' + i + '.jpg" alt="' + plate + ' ' + name + ' 성능기록부 원본 ' + i + '쪽" loading="eager" decoding="async">';
+      var inspBase = /^https?:\/\//.test(String(demo || '')) ? String(demo) : 'insp/' + demo;
+      html += '<img class="insp-page" src="' + inspBase + '/p' + i + '.jpg" alt="' + plate + ' ' + name + ' 성능기록부 원본 ' + i + '쪽" loading="eager" decoding="async">';
     }
     inspStage.innerHTML = html;
     if (inspTitle) inspTitle.textContent = '성능기록부 원본';
