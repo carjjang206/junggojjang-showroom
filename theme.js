@@ -1,6 +1,6 @@
 
 (function(){
-  var COUNTS = {"kr": {"all": 259, "sedan": 87, "suv": 139, "truck": 33}, "imp": {"all": 185, "sedan": 99, "suv": 85, "truck": 1}};
+  var COUNTS = {"kr": {"all": 429, "sedan": 150, "suv": 237, "truck": 42}, "imp": {"all": 204, "sedan": 108, "suv": 95, "truck": 1}};
   var CMP_KEY = 'jj_showroom_cmp_v1';
   var body = document.body;
   var gate = document.getElementById('gate');
