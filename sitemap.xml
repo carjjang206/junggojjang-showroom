@@ -445,12 +445,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://carjjang206.github.io/junggojjang-showroom/?car=31%EB%B2%840309</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://carjjang206.github.io/junggojjang-showroom/?car=69%EC%96%B40277</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
@@ -518,12 +512,6 @@
   </url>
   <url>
     <loc>https://carjjang206.github.io/junggojjang-showroom/?car=26%EA%B0%805299</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://carjjang206.github.io/junggojjang-showroom/?car=137%EC%96%B46478</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1531,12 +1519,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://carjjang206.github.io/junggojjang-showroom/detail/6111501430.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://carjjang206.github.io/junggojjang-showroom/detail/6111500298.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
@@ -1604,12 +1586,6 @@
   </url>
   <url>
     <loc>https://carjjang206.github.io/junggojjang-showroom/detail/6121500243.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://carjjang206.github.io/junggojjang-showroom/detail/6121501027.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -5306,6 +5282,42 @@
   </url>
   <url>
     <loc>https://carjjang206.github.io/junggojjang-showroom/detail/6121500646.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://carjjang206.github.io/junggojjang-showroom/?car=333%EB%91%902112</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://carjjang206.github.io/junggojjang-showroom/?car=33%EC%88%983874</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://carjjang206.github.io/junggojjang-showroom/?car=67%EA%B3%A09425</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://carjjang206.github.io/junggojjang-showroom/detail/6121501520.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://carjjang206.github.io/junggojjang-showroom/detail/6121501416.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://carjjang206.github.io/junggojjang-showroom/detail/6121500780.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
