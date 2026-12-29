@@ -115,6 +115,35 @@
     for (var mi2 = 0; mi2 < IMP_MORE_KEYS.length; mi2++) boxEl.appendChild(mkChip(IMP_MORE_KEYS[mi2], BRAND_LABELS.imp[IMP_MORE_KEYS[mi2]], true));
     brandChips = Array.prototype.slice.call(document.querySelectorAll('.hchip[data-brand-chip]'));
   })();
+  /* 2026-12-29 접기 버튼 위치: 접힘 = 앞줄 8개 뒤 '더보기 ▾'(내부 브랜드 선택 중이면 그 선택 칩을 더보기 앞에) · 펼침 = '접기 ▴'가 맨 마지막(기타 뒤) */
+  function layoutBrandChips(){
+    var boxEl2 = brandChips.length ? brandChips[0].parentNode : null;
+    if (!boxEl2 || !brandMoreBtn) return;
+    var krSeq = [], impByKey = {}, impAll = null;
+    for (var li = 0; li < brandChips.length; li++) {
+      var lc = brandChips[li];
+      if (lc.getAttribute('data-brand-hall') === 'kr') { krSeq.push(lc); continue; }
+      var lk = lc.getAttribute('data-brand-chip');
+      if (lk === 'all' && !impAll) { impAll = lc; continue; }
+      impByKey[lk] = lc;
+    }
+    var lseq = krSeq.slice();
+    if (impAll) lseq.push(impAll);
+    for (var lf = 0; lf < IMP_FRONT_KEYS.length; lf++) { var lfc = impByKey[IMP_FRONT_KEYS[lf]]; if (lfc) lseq.push(lfc); }
+    var lsel = null;
+    if (!impMoreOpen && state.hall === 'imp' && state.brand && IMP_MORE_KEYS.indexOf(state.brand) !== -1) lsel = impByKey[state.brand] || null;
+    if (impMoreOpen) {
+      for (var lm = 0; lm < IMP_MORE_KEYS.length; lm++) { var lmc = impByKey[IMP_MORE_KEYS[lm]]; if (lmc) lseq.push(lmc); }
+      lseq.push(brandMoreBtn);
+    } else {
+      if (lsel) lseq.push(lsel);
+      lseq.push(brandMoreBtn);
+      for (var lm2 = 0; lm2 < IMP_MORE_KEYS.length; lm2++) { var lmc2 = impByKey[IMP_MORE_KEYS[lm2]]; if (lmc2 && lmc2 !== lsel) lseq.push(lmc2); }
+    }
+    var same = (boxEl2.children.length === lseq.length);
+    if (same) { for (var si = 0; si < lseq.length; si++) { if (boxEl2.children[si] !== lseq[si]) { same = false; break; } } }
+    if (!same) { for (var sj = 0; sj < lseq.length; sj++) boxEl2.appendChild(lseq[sj]); }
+  }
   function brandKeyAt(i, hall){ return hall === 'kr' ? bayBrandKr[i] : bayBrandImp[i]; }
   var bayMap = {};
   for (var bi = 0; bi < bays.length; bi++) {
@@ -419,6 +448,7 @@
       var selMore = (hall === 'imp' && brand !== 'all' && IMP_MORE_KEYS.indexOf(brand) !== -1);
       brandMoreBtn.classList.toggle('has-sel', selMore);
     }
+    layoutBrandChips();
     countEl.textContent = visible + '대';
     if (sortCount) sortCount.textContent = visible + '대';
 
