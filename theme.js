@@ -500,8 +500,6 @@
   function setBrand(b){
     if (!state.in || state.brand === b) return;
     state.brand = b;
-    /* 더보기 안 브랜드를 고르면 접되, 선택한 칩은 더보기 옆에 그대로 남아 선택 상태가 보인다 */
-    if (state.hall === 'imp' && IMP_MORE_KEYS.indexOf(b) !== -1) impMoreOpen = false;
     render();
     window.scrollTo(0, 0);
   }
