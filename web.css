@@ -431,3 +431,15 @@ body[data-hall="imp"] .hchip.on{background:var(--silver-dim); border-color:var(-
 }
 @media (min-width:1200px){ .fShelf{max-width:1280px;} }
 @media (min-width:1500px){ .fShelf{max-width:1440px;} }
+/* ── 2026-12-29 수입차 제조사 필터: 앞쪽 8개 + 더보기 펼치기 ──
+   수입차 관에서는 제조사 칩 줄을 줄바꿈(flex-wrap)해 앞쪽 8개와 '더보기' 버튼이 한눈에 보이게 한다.
+   (국산차 관·차종 줄은 기존 한 줄 가로 스크롤 그대로) */
+body[data-hall="imp"] #brandChips{flex-wrap:wrap; overflow-x:visible; row-gap:6px;}
+body[data-hall="imp"] .frow-brand{align-items:flex-start;}
+body[data-hall="imp"] .frow-brand .frow-k{padding-top:14px;}
+@media (min-width:720px){ body[data-hall="imp"] .frow-brand .frow-k{padding-top:15px;} }
+.hchip.hmore{border-style:dashed; color:#D7DCE2; background:transparent;}
+.hchip.hmore .caret{font-size:10px; line-height:1; opacity:.9;}
+.hchip.hmore.has-sel{border-color:var(--silver); color:#fff; border-style:solid;}
+body[data-hall="imp"] .hchip.hmore[aria-expanded="true"]{border-style:solid; border-color:var(--silver-line); color:#fff;}
+@media (hover:hover){ .hchip.hmore:hover{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.24); color:#fff;} }

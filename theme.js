@@ -1,11 +1,16 @@
 
 (function(){
   /* 2026-12-28 차종(경·소형/세단/SUV·RV/화물·승합) + 제조사 2줄 필터 — 대수·선택 상태는 DOM(.bay)에서 실시간 계산 */
+  /* 2026-12-29 수입차 제조사 = 앞쪽 8개(항상 노출) + '더보기' 펼침(나머지 16개 + 기타) */
   var BODY_LABELS = { all: '전체', light: '경·소형', sedan: '세단', suvr: 'SUV·RV', truck: '화물·승합' };
   var BRAND_LABELS = {
     kr: { all: '전체', hyundai: '현대', kia: '기아', genesis: '제네시스', chevrolet: '쉐보레', renault: '르노', kgm: 'KGM' },
-    imp: { all: '전체', benz: '벤츠', bmw: 'BMW', audi: '아우디', vw: '폭스바겐', porsche: '포르쉐', tesla: '테슬라', etc: '기타' }
+    imp: { all: '전체', benz: '벤츠', bmw: 'BMW', audi: '아우디', tesla: '테슬라', vw: '폭스바겐', mini: '미니', volvo: '볼보', landrover: '랜드로버',
+           nissan: '닛산', lexus: '렉서스', lincoln: '링컨', maserati: '마세라티', bentley: '벤틀리', infiniti: '인피니티', jaguar: '재규어', jeep: '지프',
+           cadillac: '캐딜락', toyota: '토요타', ford: '포드', porsche: '포르쉐', polestar: '폴스타', peugeot: '푸조', honda: '혼다', byd: 'BYD', etc: '기타' }
   };
+  var IMP_FRONT_KEYS = ['benz', 'bmw', 'audi', 'tesla', 'vw', 'mini', 'volvo', 'landrover'];
+  var IMP_MORE_KEYS = ['nissan', 'lexus', 'lincoln', 'maserati', 'bentley', 'infiniti', 'jaguar', 'jeep', 'cadillac', 'toyota', 'ford', 'porsche', 'polestar', 'peugeot', 'honda', 'byd', 'etc'];
   var CMP_KEY = 'jj_showroom_cmp_v1';
   var body = document.body;
   var gate = document.getElementById('gate');
@@ -15,6 +20,8 @@
   var countEl = document.getElementById('ibarCount');
   var bodyChips = Array.prototype.slice.call(document.querySelectorAll('.hchip[data-body-chip]'));
   var brandChips = Array.prototype.slice.call(document.querySelectorAll('.hchip[data-brand-chip]'));
+  var brandMoreBtn = null;
+  var impMoreOpen = false;
   var noteEl = document.getElementById('ibarNote');
   var bays = Array.prototype.slice.call(document.querySelectorAll('.bay'));
   /* 차종·제조사 분류 캐시 — .bay 의 data-type/data-body/data-name 에서 1회 계산 */
@@ -38,15 +45,75 @@
       else if (nm.indexOf('르노') === 0) krb = 'renault';
       else if (nm.indexOf('KG') === 0) krb = 'kgm';
       bayBrandKr[mi] = krb;
-      var impb = 'etc';
-      if (nm.indexOf('벤츠') === 0 || nm.indexOf('메르세데스') === 0) impb = 'benz';
-      else if (nm.indexOf('BMW') === 0) impb = 'bmw';
-      else if (nm.indexOf('아우디') === 0) impb = 'audi';
-      else if (nm.indexOf('폭스바겐') === 0) impb = 'vw';
-      else if (nm.indexOf('포르쉐') === 0) impb = 'porsche';
-      else if (nm.indexOf('테슬라') === 0) impb = 'tesla';
-      bayBrandImp[mi] = impb;
+      bayBrandImp[mi] = impBrandOf(nm);
     }
+  })();
+  /* 수입차 제조사 분류 — 표기 정규화 통합: MINI→미니 · BYD(비야디)→BYD · 메르세데스-마이바흐/마이바흐→벤츠 · 도요타→토요타 · 목록 외→기타 */
+  function impBrandOf(nm){
+    var s = String(nm || '').replace(/^\s+/, '');
+    var up = s.toUpperCase();
+    if (s.indexOf('벤츠') === 0 || s.indexOf('메르세데스') === 0 || s.indexOf('마이바흐') === 0) return 'benz';
+    if (up.indexOf('BMW') === 0) return 'bmw';
+    if (s.indexOf('아우디') === 0) return 'audi';
+    if (s.indexOf('테슬라') === 0) return 'tesla';
+    if (s.indexOf('폭스바겐') === 0) return 'vw';
+    if (up.indexOf('MINI') === 0 || s.indexOf('미니') === 0) return 'mini';
+    if (s.indexOf('볼보') === 0) return 'volvo';
+    if (s.indexOf('랜드로버') === 0) return 'landrover';
+    if (s.indexOf('닛산') === 0) return 'nissan';
+    if (s.indexOf('렉서스') === 0) return 'lexus';
+    if (s.indexOf('링컨') === 0) return 'lincoln';
+    if (s.indexOf('마세라티') === 0) return 'maserati';
+    if (s.indexOf('벤틀리') === 0) return 'bentley';
+    if (s.indexOf('인피니티') === 0) return 'infiniti';
+    if (s.indexOf('재규어') === 0) return 'jaguar';
+    if (s.indexOf('지프') === 0) return 'jeep';
+    if (s.indexOf('캐딜락') === 0) return 'cadillac';
+    if (s.indexOf('토요타') === 0 || s.indexOf('도요타') === 0) return 'toyota';
+    if (s.indexOf('포드') === 0) return 'ford';
+    if (s.indexOf('포르쉐') === 0) return 'porsche';
+    if (s.indexOf('폴스타') === 0) return 'polestar';
+    if (s.indexOf('푸조') === 0) return 'peugeot';
+    if (s.indexOf('혼다') === 0) return 'honda';
+    if (up.indexOf('BYD') === 0 || s.indexOf('비야디') === 0) return 'byd';
+    return 'etc';
+  }
+  /* 수입차 제조사 칩 재구성 — 정적 index.html 의 구 칩은 걷어내고 위 확정 순서대로 생성
+     (향후 index.html 재빌드와 무관하게 항상 같은 순서 · 0대 브랜드 숨김은 render() 가 실시간 계산) */
+  (function(){
+    var boxEl = document.getElementById('brandChips');
+    if (!boxEl) return;
+    if (boxEl.parentNode && boxEl.parentNode.classList) boxEl.parentNode.classList.add('frow-brand');
+    var olds = boxEl.querySelectorAll('.hchip[data-brand-hall="imp"]');
+    for (var oi = olds.length - 1; oi >= 0; oi--) if (olds[oi].parentNode) olds[oi].parentNode.removeChild(olds[oi]);
+    function mkChip(key, label, isMore){
+      var btn = document.createElement('button');
+      btn.className = 'hchip';
+      btn.type = 'button';
+      btn.setAttribute('data-brand-hall', 'imp');
+      btn.setAttribute('data-brand-chip', key);
+      btn.setAttribute('aria-pressed', 'false');
+      if (isMore) btn.setAttribute('data-brand-more', '1');
+      btn.appendChild(document.createTextNode(label + ' '));
+      var n = document.createElement('span');
+      n.className = 'n';
+      n.textContent = '0';
+      btn.appendChild(n);
+      return btn;
+    }
+    boxEl.appendChild(mkChip('all', BRAND_LABELS.imp.all, false));
+    for (var fi = 0; fi < IMP_FRONT_KEYS.length; fi++) boxEl.appendChild(mkChip(IMP_FRONT_KEYS[fi], BRAND_LABELS.imp[IMP_FRONT_KEYS[fi]], false));
+    brandMoreBtn = document.createElement('button');
+    brandMoreBtn.className = 'hchip hmore';
+    brandMoreBtn.id = 'brandMore';
+    brandMoreBtn.type = 'button';
+    brandMoreBtn.setAttribute('aria-expanded', 'false');
+    brandMoreBtn.setAttribute('data-open', '0');
+    brandMoreBtn.innerHTML = '더보기 <span class="caret" aria-hidden="true">▾</span>';
+    brandMoreBtn.hidden = true;
+    boxEl.appendChild(brandMoreBtn);
+    for (var mi2 = 0; mi2 < IMP_MORE_KEYS.length; mi2++) boxEl.appendChild(mkChip(IMP_MORE_KEYS[mi2], BRAND_LABELS.imp[IMP_MORE_KEYS[mi2]], true));
+    brandChips = Array.prototype.slice.call(document.querySelectorAll('.hchip[data-brand-chip]'));
   })();
   function brandKeyAt(i, hall){ return hall === 'kr' ? bayBrandKr[i] : bayBrandImp[i]; }
   var bayMap = {};
@@ -310,13 +377,21 @@
       bodyChips[bc].classList.toggle('zero', !bOK);
       bodyChips[bc].disabled = !bOK;
     }
-    /* 2줄 제조사 칩: 현재 관의 줄만 표시 · 대수 = 지금 선택된 차종 + 검색·가격·퀵 필터를 만족하는 실제 카드 수 */
+    /* 2줄 제조사 칩: 현재 관의 줄만 표시 · 대수 = 지금 선택된 차종 + 검색·가격·퀵 필터를 만족하는 실제 카드 수
+       · 수입차: 관 전체 0대 브랜드는 숨김(매물이 생기면 제자리에 자동 노출) · 더보기 그룹은 펼침 또는 현재 선택 시 표시 */
+    var hallBrandTotals = {};
+    for (var ht = 0; ht < bays.length; ht++) {
+      if (attr(bays[ht], 'data-hall') !== hall) continue;
+      var hk = brandKeyAt(ht, hall);
+      hallBrandTotals[hk] = (hallBrandTotals[hk] || 0) + 1;
+    }
+    var moreAvailable = 0;
     for (var bri = 0; bri < brandChips.length; bri++) {
       var chip = brandChips[bri];
       var chHall = chip.getAttribute('data-brand-hall');
-      chip.hidden = (chHall !== hall);
-      if (chHall !== hall) continue;
+      if (chHall !== hall) { chip.hidden = true; continue; }
       var bkey = chip.getAttribute('data-brand-chip');
+      var isMore = chip.getAttribute('data-brand-more') === '1';
       var bcc = 0;
       for (var i3 = 0; i3 < bays.length; i3++) if (baseMatch(i3, tab, bkey)) bcc++;
       var cn = chip.querySelector('.n');
@@ -327,6 +402,22 @@
       var cOK = con || bcc > 0;
       chip.classList.toggle('zero', !cOK);
       chip.disabled = !cOK;
+      var tot = (bkey === 'all') ? 0 : (hallBrandTotals[bkey] || 0);
+      var hideZero = (hall === 'imp' && bkey !== 'all' && tot === 0);
+      if (isMore && !hideZero) moreAvailable++;
+      if (hideZero) { chip.hidden = true; continue; }
+      chip.hidden = isMore ? !(impMoreOpen || con) : false;
+    }
+    if (brandMoreBtn) {
+      brandMoreBtn.hidden = !(hall === 'imp' && moreAvailable > 0);
+      var mOpen = (hall === 'imp' && impMoreOpen);
+      brandMoreBtn.setAttribute('aria-expanded', mOpen ? 'true' : 'false');
+      if (brandMoreBtn.getAttribute('data-open') !== (mOpen ? '1' : '0')) {
+        brandMoreBtn.setAttribute('data-open', mOpen ? '1' : '0');
+        brandMoreBtn.innerHTML = (mOpen ? '접기' : '더보기') + ' <span class="caret" aria-hidden="true">' + (mOpen ? '▴' : '▾') + '</span>';
+      }
+      var selMore = (hall === 'imp' && brand !== 'all' && IMP_MORE_KEYS.indexOf(brand) !== -1);
+      brandMoreBtn.classList.toggle('has-sel', selMore);
     }
     countEl.textContent = visible + '대';
     if (sortCount) sortCount.textContent = visible + '대';
@@ -360,6 +451,7 @@
   }
 
   function enterHall(h){
+    impMoreOpen = false;
     state = { in: true, hall: h, tab: 'all', brand: 'all', q: '', price: 'all', sort: 'default', quick: '' };
     if (qInput) qInput.value = '';
     if (sortSel) sortSel.value = 'default';
@@ -378,6 +470,8 @@
   function setBrand(b){
     if (!state.in || state.brand === b) return;
     state.brand = b;
+    /* 더보기 안 브랜드를 고르면 접되, 선택한 칩은 더보기 옆에 그대로 남아 선택 상태가 보인다 */
+    if (state.hall === 'imp' && IMP_MORE_KEYS.indexOf(b) !== -1) impMoreOpen = false;
     render();
     window.scrollTo(0, 0);
   }
@@ -1022,6 +1116,13 @@
         if (ev && ev.detail > 0) blurActive();
       });
     })(brandChips[bri2]);
+  }
+  if (brandMoreBtn) {
+    brandMoreBtn.addEventListener('click', function(ev){
+      impMoreOpen = !impMoreOpen;
+      render();
+      if (ev && ev.detail > 0) blurActive();
+    });
   }
 
   veil.addEventListener('click', closeSheet);
