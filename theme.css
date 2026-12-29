@@ -1,7 +1,7 @@
 /*
   중고짱 실매물 전시장 — A안 · 블랙 & 레드 모터스포츠 쇼룸 테마 (2026-12-26)
   · 매트 블랙/건메탈 90% (#0B0C0F / #14161B) + 화이트/실버 8% (#F6F7F8 / #C9CED4) + 레이싱 레드 포인트 2% (#E10C0E)
-  · 입구(#gate) 배경 = LED 라이트 터널(img/hero_tunnel_bg.png) + 반투명 검정 오버레이(25~35%)
+  · 입구(#gate) 배경 = LED 라이트 터널(img/hero_tunnel_bg.webp) + 반투명 검정 오버레이(25~35%)
   · 국산차 관 = 레드 라이트 도어, 수입차 관 = 실버 라이트 도어
   · 관 안: 세단/SUV(+화물·승합) 탭 · 빠른 필터 칩 · 검색 · 가격대 · 정렬
   · 계약중 차량 = 레드 로제트 메달 + 상단 하이라이트 · 차량 2대 비교 · 상세 시트(성능기록부 원본·할부 계산기·실제 영상 보기)
@@ -66,7 +66,7 @@ body[data-hall="imp"] button:focus-visible, body[data-hall="imp"] a:focus-visibl
 .gate{position:relative; min-height:100dvh; display:flex; flex-direction:column; overflow:hidden;
   background:
     linear-gradient(180deg, rgba(6,7,9,.30) 0%, rgba(6,7,9,.26) 42%, rgba(8,9,11,.64) 82%, var(--floor) 100%),
-    url(img/hero_tunnel_bg.png) center 38%/cover no-repeat;}
+    url(img/hero_tunnel_bg.webp) center 38%/cover no-repeat;}
 .gate .sign{min-height:112px; flex:0 0 auto;}
 .gate-body{position:relative; z-index:3; flex:1 1 auto; min-height:0; width:100%; max-width:1040px; margin:0 auto; padding:10px 14px 12px; display:flex; flex-direction:column; gap:10px;}
 .gate-trust{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0 0 2px;}
