@@ -23,7 +23,7 @@
   var CMP_KEY = 'jj_showroom_cmp_v1';
   var VIEW_KEY = 'jj_showroom_view';
   var PAGE = 24;
-  var SHARE_URL = 'https://carjjang206.github.io/junggojjang-showroom/';
+  var SHARE_URL = 'https://junggojjang.pages.dev/';
   var ADDR = '인천광역시 서해구 염곡로52, 206호';
   var TEL = '050-6771-1991';
 

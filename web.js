@@ -366,7 +366,7 @@
 /* ══ 5) 2026-12-25 푸터 개편: 전시장 링크 공유 · 주소 복사 · 이 차 링크 복사 ══ */
 (function () {
   var doc = document;
-  var SHARE_URL = 'https://carjjang206.github.io/junggojjang-showroom/';
+  var SHARE_URL = 'https://junggojjang.pages.dev/';
   var DETAIL_BASE = SHARE_URL + 'detail/';
   var SHARE_TITLE = '중고짱 실매물 전시장';
   var SHARE_TEXT = '중고짱 실매물 전시장 — 실사 사진·가격·성능기록부를 한눈에'; 
