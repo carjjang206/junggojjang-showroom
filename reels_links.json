@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-26 18:37 KST",
  "note": "shorts/ 업로드 로그에서 차량번호 → 공개 영상 URL 매핑 (실제 업로드된 공개 URL만, 추측 없음)",
- "count": 127,
+ "count": 135,
  "cars": {
   "01노1074": {
    "instagram": "https://www.instagram.com/car._.jjang/reel/DhTGA8IlHSw/",
@@ -656,6 +656,38 @@
    "instagram": "https://www.instagram.com/car._.jjang/reel/DhYNT6zk_bo/",
    "youtube": "https://youtube.com/shorts/xMViRYBWwwI",
    "source": "shorts/yongga_batch_upload_log.md"
+  },
+  "299노9192": {
+   "youtube": "https://youtube.com/shorts/sHQI5wzlnYM",
+   "source": "2026-12-30 공개 채널 확인: YouTube @중고짱-x7g/shorts (sHQI5wzlnYM)"
+  },
+  "136수5804": {
+   "youtube": "https://youtube.com/shorts/Y9k6kedf0uY",
+   "source": "2026-12-30 공개 채널 확인: YouTube @중고짱-x7g/shorts (Y9k6kedf0uY)"
+  },
+  "278구3775": {
+   "youtube": "https://youtube.com/shorts/EDE55HNRISw",
+   "source": "2026-12-30 공개 채널 확인: YouTube @중고짱-x7g/shorts (EDE55HNRISw)"
+  },
+  "19조0119": {
+   "youtube": "https://youtube.com/shorts/aWCMTxsumiI",
+   "source": "2026-12-30 공개 채널 확인: YouTube @중고짱-x7g/shorts (aWCMTxsumiI)"
+  },
+  "17소5159": {
+   "youtube": "https://youtube.com/shorts/7n2eV8ojczk",
+   "source": "2026-12-30 공개 채널 확인: YouTube @중고짱-x7g/shorts (7n2eV8ojczk)"
+  },
+  "115가5917": {
+   "youtube": "https://youtube.com/shorts/x8Hkyxc-x2U",
+   "source": "2026-12-30 공개 채널 확인: YouTube @중고짱-x7g/shorts (x8Hkyxc-x2U)"
+  },
+  "170루7545": {
+   "youtube": "https://youtube.com/shorts/sR1va5XtdpU",
+   "source": "2026-12-30 공개 채널 확인: YouTube @중고짱-x7g/shorts (sR1va5XtdpU)"
+  },
+  "257부9097": {
+   "youtube": "https://youtube.com/shorts/rPBHpp2veAk",
+   "source": "2026-12-30 공개 채널 확인: YouTube @중고짱-x7g/shorts (rPBHpp2veAk)"
   }
  }
 }
