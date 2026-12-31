@@ -601,6 +601,8 @@
   }
   function openSearch(q, quick) {
     state.tab = 'all'; state.brand = 'all'; state.sort = 'rec';
+    // 홈 'SUV' 칩은 차종 탭(SUV·RV)으로 들어가게 매핑 — 숨은 quick('suv') 필터로 남아 차종 '전체'가 안 풀리던 문제 방지
+    if (quick === 'suv') { state.tab = 'suvr'; quick = ''; }
     state.q = q || ''; state.quick = quick || '';
     state.hall = 'all';
     if (qInput) qInput.value = q || '';
