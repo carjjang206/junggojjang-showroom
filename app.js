@@ -654,6 +654,57 @@
       }
       var nt = inspBoxEl.querySelector('.insp-note'); out.inspNote = nt ? nt.textContent.trim() : '';
     }
+    // 3초 안심 체크 보강 — 일부 시트(sh-insp 블록이 없는 레거시 13대)는 sh-status 배지와 sh-facts(확인된 사실)에만 값이 있다.
+    // 실제로 값이 있는 항목만 채우고, 어디에도 없으면 비워 둔다(화면에서 회색 '확인 필요'로 표시).
+    function putInsp(key, isNone, detail) {
+      if (out.insp[key] && out.insp[key].v) return;
+      var val = isNone ? '없음' : '있음';
+      if (!isNone && detail) {
+        detail = String(detail).replace(/^[\s—\-–·:]+/, '').replace(/[\s·]+$/, '').trim();
+        if (detail) val += ' · ' + detail;
+      }
+      out.insp[key] = { v: val, warn: !isNone };
+    }
+    if (!out.inspDate) {
+      var dEl = art.querySelector('.sh-inspview [data-insp-date], .sh-inspview .inspview-note');
+      var dm = dEl ? (dEl.getAttribute('data-insp-date') || '') : '';
+      if (dm) out.inspDate = dm;
+    }
+    var stTags = art.querySelectorAll('.sh-status .sb');
+    for (var st = 0; st < stTags.length; st++) {
+      var stTitle = stTags[st].getAttribute('title') || '';
+      var stTxt = stTags[st].textContent.trim();
+      if (/사고이력 없음/.test(stTitle) || stTxt === '사고없음') putInsp('사고이력', true);
+      else if (/사고이력 있음/.test(stTitle)) putInsp('사고이력', false, stTitle.replace(/^.*사고이력 있음\s*[—\-–]?\s*/, ''));
+      if (/단순수리 없음/.test(stTitle) || stTxt === '단순수리 없음') putInsp('단순수리', true);
+      else if (/단순수리 있음/.test(stTitle)) putInsp('단순수리', false, stTitle.replace(/^.*단순수리 있음\s*[—\-–]?\s*/, ''));
+      if (/용도변경 있음/.test(stTitle)) putInsp('용도변경', false, stTitle.replace(/^.*용도변경 있음\s*[—\-–]?\s*/, ''));
+      else if (/용도변경 없음/.test(stTitle) || stTxt === '용도변경 없음') putInsp('용도변경', true);
+    }
+    for (var ff = 0; ff < out.facts.length; ff++) {
+      var fk = out.facts[ff].k, fv = out.facts[ff].v;
+      if (fk === '성능기록부') {
+        if (/(?:사고이력\s*[·,]?\s*)?단순수리\s*없음/.test(fv)) putInsp('단순수리', true);
+        else if (/단순수리\s*있음/.test(fv)) putInsp('단순수리', false);
+        if (/사고이력\s*[·,]?\s*(?:단순수리\s*)?없음/.test(fv)) putInsp('사고이력', true);
+        else if (/사고이력\s*있음/.test(fv)) putInsp('사고이력', false);
+        if (/용도변경\s*없음/.test(fv)) putInsp('용도변경', true);
+        else if (/용도변경\s*있음/.test(fv)) putInsp('용도변경', false);
+        if (/침수[\s·]*화재\s*없음/.test(fv) || /침수\s*없음/.test(fv)) putInsp('침수·화재', true);
+        else if (/침수|화재/.test(fv) && /있음/.test(fv)) putInsp('침수·화재', false);
+      } else if (fk === '이력' || fk === '용도변경') {
+        if (/용도변경/.test(fv)) {
+          if (/없음/.test(fv)) putInsp('용도변경', true);
+          else if (/있음/.test(fv)) {
+            var ud = fv.replace(/^.*용도변경[:\s]*/, '').replace(/\s*이력\s*있음.*$/, '').replace(/\s*있음.*$/, '').trim();
+            putInsp('용도변경', false, ud);
+          }
+        }
+      } else if (fk === '침수·화재' || fk === '침수') {
+        if (/없음/.test(fv)) putInsp('침수·화재', true);
+        else if (/있음/.test(fv)) putInsp('침수·화재', false);
+      }
+    }
     var ib = art.querySelector('.insp-open');
     if (ib) out.inspOpen = { demo: ib.getAttribute('data-insp-open') || '', plate: ib.getAttribute('data-insp-plate') || '', name: ib.getAttribute('data-insp-name') || '', date: ib.getAttribute('data-insp-date') || '', pages: parseInt(ib.getAttribute('data-insp-pages'), 10) || 2 };
     var blocks = art.querySelectorAll('.sh-body .sh-block');
@@ -756,14 +807,24 @@
     }
     if (ig) videoHtml += '<a class="d-ig" href="' + esc(ig) + '" target="_blank" rel="noopener"><span aria-hidden="true">◎</span> 인스타그램 릴스 보기</a>';
 
-    // 3초 안심 체크 (확정 4종만)
+    // 3초 안심 체크 (확정 4종만) — 시트에 없으면 cars.json 플래그(q·bd)로 보강, 근거가 없으면 회색 중립 '확인 필요'
+    if (!sheet.insp) sheet.insp = {};
+    var qf = (' ' + String(car.q || '').replace(/\s+/g, ' ') + ' ').indexOf(' nofault ') !== -1;
+    var bd = parseInt(car.bd, 10) || 0;
+    if (!sheet.insp['사고이력'] || !sheet.insp['사고이력'].v) {
+      if (qf) sheet.insp['사고이력'] = { v: '없음' };
+      else if (bd & 1) sheet.insp['사고이력'] = { v: '있음', warn: true };
+    }
+    if ((!sheet.insp['단순수리'] || !sheet.insp['단순수리'].v) && (bd & 2)) sheet.insp['단순수리'] = { v: '있음', warn: true };
+    if ((!sheet.insp['용도변경'] || !sheet.insp['용도변경'].v) && (bd & 4)) sheet.insp['용도변경'] = { v: '있음', warn: true };
     var safeHtml = '';
     for (var sk = 0; sk < SAFE_KEYS.length; sk++) {
       var key = SAFE_KEYS[sk];
       var it = sheet.insp ? sheet.insp[key] : null;
-      var val = it ? it.v : '확인 필요';
+      var val = it && it.v ? it.v : '';
       var cls = '';
-      if (it) {
+      if (!val || val === '확인 필요') { val = '확인 필요'; cls = ' na'; }
+      else {
         var bad = val !== '없음' && val !== '해당없음' && val !== '';
         if (bad) cls = (key === '사고이력' || key === '침수·화재') ? ' bad' : ' warn';
       }

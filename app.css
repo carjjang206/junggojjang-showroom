@@ -406,6 +406,9 @@ body[data-view="list"] .bay-name{ -webkit-line-clamp:1; min-height:0; font-size:
 .safe-i.bad .safe-dot{ background:var(--red); }
 .safe-i.warn{ background:#fffaf0; }
 .safe-i.bad{ background:#fef2f2; }
+.safe-i.na .safe-dot{ background:#9ca3af; }
+.safe-i.na .safe-v{ color:var(--mute); font-weight:700; }
+.safe-i.na{ background:#f3f4f6; }
 .safe-tx{ min-width:0; }
 .safe-k{ display:block; font-size:11.5px; font-weight:700; color:var(--mute); }
 .safe-v{ display:block; font-size:13.5px; font-weight:800; color:var(--ink); line-height:1.3; }
