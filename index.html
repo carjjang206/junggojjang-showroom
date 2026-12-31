@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- 중고짱 실매물 전시장 웹 빌드 · 2026-12-29 20:45 KST · 매물 3448대 -->
-<html lang="ko" data-wide>
+<!-- 중고짱 실매물 전시장 v6 · 매물 3448대 -->
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <script>/* 구 GitHub Pages 주소로 들어온 경우에만 정식 주소(junggojjang.pages.dev)로 즉시 이동. pages.dev(및 프리뷰)에서는 실행되지 않음. 쿼리(?car=)와 해시 보존 */
@@ -33,8 +33,6 @@
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="web.css">
 <link rel="stylesheet" href="app.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"AutoDealer","@id":"https://junggojjang.pages.dev/#dealer","name":"중고짱 실매물 전시장","alternateName":"중고짱","url":"https://junggojjang.pages.dev/","logo":"https://junggojjang.pages.dev/img/favicon.png","image":"https://junggojjang.pages.dev/img/og-cover.jpg","description":"국산차 2686대·수입차 762대, 국산·수입 실매물 3448대를 실사 사진·가격·성능기록부로 보여주는 중고차 전시장","telephone":"050-6771-1991","address":{"@type":"PostalAddress","streetAddress":"염곡로52, 206호","addressLocality":"서해구","addressRegion":"인천광역시","addressCountry":"KR"},"areaServed":{"@type":"Country","name":"대한민국"},"sameAs":["https://www.youtube.com/@%EC%A4%91%EA%B3%A0%EC%A7%B1-x7g","https://www.instagram.com/car._.jjang/","https://www.tiktok.com/@user7683746677920","https://www.facebook.com/ValueOnShop/"]}]}
@@ -48,237 +46,275 @@
   gtag('config', 'G-6WH2ME4JPM');
 </script>
 </head>
-<body data-screen="gate" data-hall="kr" data-tab="all">
+<body data-screen="home" data-tab="home">
 
-<!-- ═══ 입구: 블랙 & 레드 모터스포츠 쇼룸(LED 라이트 터널)의 두 개의 문 ═══ -->
-<div class="gate" id="gate">
-  <header class="sign">
-    <div class="sign-in">
-      <h1>중고<span class="h1-red">짱</span> 실매물 전시장</h1>
-      <p>실제 매물 3448대 · 문을 눌러 입장하세요</p>
-    </div>
-    <div class="sign-emblem" aria-hidden="true">
-      <span class="se-name">중고짱</span>
-      <span class="se-sub">JUNGGOJJANG · MOTORSPORTS SHOWROOM</span>
-    </div>
-  </header>
-
-  <div class="gate-body">
-    <p class="gate-lead">어느 관으로 들어가실까요?</p>
-    <div class="portals">
-      <button class="portal portal-kr kr" type="button" data-enter="kr" aria-label="국산차 관 2686대 — 문 열고 입장">
-        <span class="door" aria-hidden="true"></span>
-        <span class="p-in">
-          <span class="p-name">국산차 관</span>
-          <span class="p-count"><b>2686</b>대</span>
-          <span class="p-sub">세단 884대 · SUV 1489대 · 화물/승합 313대</span>
-          <span class="p-cta">문 열고 입장 <span aria-hidden="true">→</span></span>
-        </span>
-      </button>
-
-      <button class="portal portal-imp imp" type="button" data-enter="imp" aria-label="수입차 관 762대 — 문 열고 입장">
-        <span class="door" aria-hidden="true"></span>
-        <span class="p-in">
-          <span class="p-name">수입차 관</span>
-          <span class="p-count"><b>762</b>대</span>
-          <span class="p-sub">세단 399대 · SUV 345대 · 화물/승합 18대</span>
-          <span class="p-cta">문 열고 입장 <span aria-hidden="true">→</span></span>
-        </span>
-      </button>
-    </div>
-
-<section class="cstrip" aria-label="지금 계약중 1대">
-      <h2 class="cstrip-h"><span class="cs-star" aria-hidden="true">✦</span> 지금 계약중 <b>1</b>대</h2>
-      <div class="cstrip-row">
-      <button class="ccard" type="button" data-plate="34나6040" aria-label="34나6040 기아 니로 계약중 — 상세 열기">
-        <span class="ccard-shot">
-          <span class="ccard-crop" role="img" aria-label="기아 니로 실사 사진" style="background-image:url('img/ccard_6031501640.jpg');background-position:center;background-size:cover"></span>
-          <span class="ccard-medal" aria-hidden="true">계약중</span>
-        </span>
-        <span class="ccard-in">
-          <span class="ccard-plate">34나6040</span>
-          <span class="ccard-name">기아 니로</span>
-          <span class="ccard-sub">2018년식 · 96,789km</span>
-        </span>
-      </button>
+<!-- ═══════════ 홈 화면 (입장) ═══════════ -->
+<section class="scr scr-home" id="scrHome">
+  <div class="hero">
+    <header class="hero-top">
+      <a class="logo sm" href="#" data-go="home" aria-label="중고짱 홈">중고<span class="red">짱</span></a>
+      <button class="hero-share" type="button" data-share-showroom aria-label="전시장 링크 공유"><span aria-hidden="true">🔗</span> 공유</button>
+    </header>
+    <div class="hero-main">
+      <div class="hero-copy">
+        <h1>중고<span class="red">짱</span><br>실매물 전시장</h1>
+        <span class="hero-badge"><b id="heroTotal">3,448</b>대</span>
       </div>
+      <div class="hero-mascot">
+        <p class="hero-bubble">어떤 차 찾으세요?</p>
+        <img id="mascotImg" src="img/jjangyi.webp" width="614" height="900" alt="중고짱 공식 마스코트 짱이" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+    <form class="hero-search" id="heroSearchForm" role="search" aria-label="차량 검색">
+      <input id="heroQ" type="search" inputmode="search" enterkeyhint="search" placeholder="차종, 연식, 차량번호 검색" aria-label="차종, 연식, 차량번호 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="submit" class="hero-search-btn" aria-label="검색">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <div class="home-body">
+    <div class="qscroll home-quick" id="homeQuick" role="group" aria-label="인기 검색">
+      <button class="qchip" type="button" data-home-quick="p1">1,000만 이하</button>
+      <button class="qchip" type="button" data-home-quick="suv">SUV</button>
+      <button class="qchip" type="button" data-home-quick="hybrid">하이브리드</button>
+      <button class="qchip" type="button" data-home-quick="shorts">쇼츠 있음</button>
+      <button class="qchip" type="button" data-home-quick="nofault">무사고</button>
+    </div>
+
+    <div class="hallcards">
+      <button class="hallcard" type="button" data-enter="kr" aria-label="국산차 관 입장">
+        <span class="hall-name">국산차 관</span>
+        <span class="hall-count"><b class="hall-n" data-count="kr">2,686</b>대</span>
+        <span class="hall-arrow" aria-hidden="true">›</span>
+        <span class="hall-sub" data-body-sub="kr">세단 884대 · SUV 1,489대 · 화물·승합 313대</span>
+      </button>
+      <button class="hallcard" type="button" data-enter="imp" aria-label="수입차 관 입장">
+        <span class="hall-name">수입차 관</span>
+        <span class="hall-count"><b class="hall-n" data-count="imp">762</b>대</span>
+        <span class="hall-arrow" aria-hidden="true">›</span>
+        <span class="hall-sub" data-body-sub="imp">세단 399대 · SUV 345대 · 화물·승합 18대</span>
+      </button>
+    </div>
+
+    <section class="cstrip" id="contractStrip" hidden aria-label="지금 계약중">
+      <h2 class="cstrip-h"><span class="cs-star" aria-hidden="true">✦</span> 지금 계약중 <b id="contractCount">0</b>대</h2>
+      <div class="cstrip-row" id="contractRow"></div>
     </section>
 
-    <div class="gate-ask" role="group" aria-label="전화·문자·카톡 문의">
-      <a class="act call-btn gate-inq" href="tel:050-6771-1991">📞 전화문의</a>
-      <a class="act ask-btn gate-inq" href="sms:050-6771-1991" data-sms-body="중고짱 실매물 전시장 문의드려요">💬 문자문의</a>
-      <a class="act kakao-btn gate-inq gate-kakao" href="https://open.kakao.com/o/s5chj22i" target="_blank" rel="noopener" aria-label="카카오톡 1:1 문의 (새 창)">💬 카톡 1:1 문의</a>
-    </div>
-    <div class="gate-quick" aria-label="바로가기">
-      <button class="quick" type="button" data-open-route>📍 오시는 길</button>
-      <a class="quick quick-sell" href="tel:050-6771-1991">🚗 내 차 팔기 · 대차 문의</a>
-    </div>
-    <p class="sell-note">타시던 차 최고가 매입 · 대차 상담 <a href="tel:050-6771-1991">050-6771-1991</a></p>
-  </div>
+    <section class="recent" id="homeRecent" hidden aria-label="최근 본 차량">
+      <div class="recent-h"><h2>최근 본 차량</h2><button class="linkbtn" type="button" data-clear-recent>전체 삭제</button></div>
+      <div class="recent-row" id="homeRecentRow"></div>
+    </section>
 
-<footer class="foot">
-  <div class="foot-ch" role="group" aria-label="중고짱 공식 채널">
-    <a class="foot-cha" href="https://www.youtube.com/@%EC%A4%91%EA%B3%A0%EC%A7%B1-x7g" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">▶</span><span class="foot-chn">YouTube</span></a>
-    <a class="foot-cha" href="https://www.instagram.com/car._.jjang/" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">◎</span><span class="foot-chn">Instagram</span></a>
-    <a class="foot-cha" href="https://www.tiktok.com/@user7683746677920" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">♪</span><span class="foot-chn">TikTok</span></a>
-    <a class="foot-cha" href="https://www.facebook.com/ValueOnShop/" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">f</span><span class="foot-chn">Facebook</span></a>
-  </div>
-  <p class="foot-trust">실매물 <b>3448</b>대 · 성능기록부 원본 공개 · 매일 09:00 / 18:00 자동 갱신</p>
-  <div class="foot-share" role="group" aria-label="공유 · 주소 복사">
-    <button class="foot-sbtn" type="button" data-share-showroom><span aria-hidden="true">🔗</span> 전시장 링크 공유</button>
-    <button class="foot-sbtn" type="button" data-copy-addr><span aria-hidden="true">📍</span> 주소 복사</button>
-  </div>
-  <details class="foot-faq">
-    <summary>자주 묻는 질문 (FAQ)</summary>
-    <dl class="foot-faq-list">
-      <div class="foot-faq-i"><dt>당일출고 정말 가능한가요?</dt><dd>서류·보험 확인 후 연중무휴 당일출고 가능합니다. (상담 시 안내)</dd></div>
-      <div class="foot-faq-i"><dt>전액할부 · 저신용 진행 되나요?</dt><dd>차량·신용 조건에 맞춰 전액할부·금융 상담을 도와드립니다.</dd></div>
-      <div class="foot-faq-i"><dt>타던 차 대차 · 최고가 매입 절차는?</dt><dd>차량번호·주행거리만 문자로 보내 주시면 빠르게 견적·대차 안내해 드립니다.</dd></div>
-    </dl>
-  </details>
-  <div class="foot-card">
-    <strong class="foot-name">중고짱</strong>
-    <span class="foot-addr">인천광역시 서해구 염곡로52, 206호</span>
-    <span class="foot-meta"><a class="foot-tel" href="tel:050-6771-1991">050-6771-1991</a><span class="foot-sep" aria-hidden="true">·</span><span>연중무휴</span></span>
-  </div>
-</footer>
-</div>
+    <section class="home-points" aria-label="중고짱 전시장 안내">
+      <div class="hp"><b>실매물 <span data-count="total">3448</span>대</b><span>성능기록부 원본 공개</span></div>
+      <div class="hp"><b>매일 09:00 / 18:00</b><span>자동 갱신</span></div>
+      <div class="hp"><b>연중무휴</b><span>당일출고 · 대차 상담</span></div>
+    </section>
 
-<!-- ═══ 관 안: 세단 / SUV (+ 검색·가격대·정렬) ═══ -->
-<div class="inside" id="inside" hidden>
-  <div class="ibar">
-    <div class="ibar-row">
-      <button class="back" id="backGate" type="button">← 입구로</button>
-      <div class="ibar-title" id="ibarTitle">국산차 관</div>
-      <div class="zswitch" id="zoneSwitch" role="group" aria-label="국산차관 · 수입차관 바로 전환">
-        <button class="zsw zsw-kr on" type="button" data-enter="kr" aria-pressed="true" aria-label="국산차 관으로 전환 (2686대)"><span class="zsw-k">국산차</span><span class="zsw-n">2686</span></button>
-        <button class="zsw zsw-imp" type="button" data-enter="imp" aria-pressed="false" aria-label="수입차 관으로 전환 (762대)"><span class="zsw-k">수입차</span><span class="zsw-n">762</span></button>
+    <footer class="foot">
+      <div class="foot-ch" role="group" aria-label="중고짱 공식 채널">
+        <a class="foot-cha" href="https://www.youtube.com/@%EC%A4%91%EA%B3%A0%EC%A7%B1-x7g" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">▶</span><span class="foot-chn">YouTube</span></a>
+        <a class="foot-cha" href="https://www.instagram.com/car._.jjang/" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">◎</span><span class="foot-chn">Instagram</span></a>
+        <a class="foot-cha" href="https://www.tiktok.com/@user7683746677920" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">♪</span><span class="foot-chn">TikTok</span></a>
+        <a class="foot-cha" href="https://www.facebook.com/ValueOnShop/" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">f</span><span class="foot-chn">Facebook</span></a>
       </div>
-      <div class="ibar-cnt" id="ibarCount">2686대</div>
+      <div class="foot-share" role="group" aria-label="공유 · 주소 복사">
+        <button class="foot-sbtn" type="button" data-share-showroom><span aria-hidden="true">🔗</span> 전시장 링크 공유</button>
+        <button class="foot-sbtn" type="button" data-copy-addr><span aria-hidden="true">📍</span> 주소 복사</button>
+        <button class="foot-sbtn" type="button" data-open-route><span aria-hidden="true">🧭</span> 오시는 길</button>
+      </div>
+      <details class="foot-faq">
+        <summary>자주 묻는 질문 (FAQ)</summary>
+        <dl class="foot-faq-list">
+          <div class="foot-faq-i"><dt>당일출고 정말 가능한가요?</dt><dd>서류·보험 확인 후 연중무휴 당일출고 가능합니다. (상담 시 안내)</dd></div>
+          <div class="foot-faq-i"><dt>전액할부 · 저신용 진행 되나요?</dt><dd>차량·신용 조건에 맞춰 전액할부·금융 상담을 도와드립니다.</dd></div>
+          <div class="foot-faq-i"><dt>타던 차 대차 · 최고가 매입 절차는?</dt><dd>차량번호·주행거리만 문자로 보내 주시면 빠르게 견적·대차 안내해 드립니다.</dd></div>
+        </dl>
+      </details>
+      <div class="foot-card">
+        <strong class="foot-name">중고짱</strong>
+        <span class="foot-addr">인천광역시 서해구 염곡로52, 206호</span>
+        <span class="foot-meta"><a class="foot-tel" href="tel:050-6771-1991">050-6771-1991</a><span class="foot-sep" aria-hidden="true">·</span><span>연중무휴</span></span>
+      </div>
+      <p class="foot-copy">© 중고짱 실매물 전시장</p>
+    </footer>
+  </div>
+</section>
+
+<!-- ═══════════ 목록·검색 화면 ═══════════ -->
+<section class="scr scr-list" id="scrList" hidden>
+  <div class="lbar" id="listBar">
+    <div class="lbar-top">
+      <button class="icon-btn back" id="listBack" type="button" aria-label="뒤로">‹</button>
+      <div class="lbar-title"><b id="ibarTitle">국산차 관</b><span class="lbar-cnt" id="ibarCount">2686대</span><span class="mini-logo" aria-hidden="true">중고<span class="red">짱</span></span></div>
+      <button class="icon-btn" id="listSearchFocus" type="button" aria-label="검색창으로 이동">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
+
+    <div class="lsearch">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input class="q" id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="차종 · 연식 · 차량번호 검색" aria-label="차량 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="q-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+
+    <div class="hallseg" id="hallSeg" role="group" aria-label="전시관 전환">
+      <button class="hseg" type="button" data-hall-sw="all">전체</button>
+      <button class="hseg" type="button" data-hall-sw="kr">국산차 <span class="n" data-count="kr">2,686</span></button>
+      <button class="hseg" type="button" data-hall-sw="imp">수입차 <span class="n" data-count="imp">762</span></button>
+    </div>
+
     <div class="fShelf" id="filterShelf">
       <div class="frow">
-        <span class="frow-k" aria-hidden="true">차종</span>
+        <span class="frow-k">차종</span>
         <div class="frow-chips" id="bodyChips" role="group" aria-label="차종 필터">
           <button class="hchip on" type="button" data-body-chip="all" aria-pressed="true">전체 <span class="n">2686</span></button>
-          <button class="hchip" type="button" data-body-chip="light" aria-pressed="false">경·소형 <span class="n">191</span></button>
+          <button class="hchip" type="button" data-body-chip="light" aria-pressed="false">경·소형 <span class="n">192</span></button>
           <button class="hchip" type="button" data-body-chip="sedan" aria-pressed="false">세단 <span class="n">884</span></button>
-          <button class="hchip" type="button" data-body-chip="suvr" aria-pressed="false">SUV·RV <span class="n">1298</span></button>
+          <button class="hchip" type="button" data-body-chip="suvr" aria-pressed="false">SUV·RV <span class="n">1489</span></button>
           <button class="hchip" type="button" data-body-chip="truck" aria-pressed="false">화물·승합 <span class="n">313</span></button>
         </div>
       </div>
       <div class="frow">
-        <span class="frow-k" aria-hidden="true">제조사</span>
-        <div class="frow-chips" id="brandChips" role="group" aria-label="제조사 필터">
+        <span class="frow-k">브랜드</span>
+        <div class="frow-chips" id="brandChips" role="group" aria-label="브랜드 필터">
           <button class="hchip on" type="button" data-brand-hall="kr" data-brand-chip="all" aria-pressed="true">전체 <span class="n">2686</span></button>
-          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="hyundai" aria-pressed="false">현대 <span class="n">945</span></button>
-          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="kia" aria-pressed="false">기아 <span class="n">1026</span></button>
-          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="genesis" aria-pressed="false">제네시스 <span class="n">310</span></button>
-          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="chevrolet" aria-pressed="false">쉐보레 <span class="n">147</span></button>
-          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="renault" aria-pressed="false">르노 <span class="n">127</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="hyundai" aria-pressed="false">현대 <span class="n">948</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="kia" aria-pressed="false">기아 <span class="n">1024</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="genesis" aria-pressed="false">제네시스 <span class="n">302</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="chevrolet" aria-pressed="false">쉐보레 <span class="n">146</span></button>
+          <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="renault" aria-pressed="false">르노 <span class="n">125</span></button>
           <button class="hchip" type="button" data-brand-hall="kr" data-brand-chip="kgm" aria-pressed="false">KGM <span class="n">128</span></button>
-          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="all" aria-pressed="true" hidden>전체 <span class="n">762</span></button>
-          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="benz" aria-pressed="false" hidden>벤츠 <span class="n">163</span></button>
-          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="bmw" aria-pressed="false" hidden>BMW <span class="n">178</span></button>
-          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="audi" aria-pressed="false" hidden>아우디 <span class="n">74</span></button>
-          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="vw" aria-pressed="false" hidden>폭스바겐 <span class="n">38</span></button>
-          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="porsche" aria-pressed="false" hidden>포르쉐 <span class="n">16</span></button>
-          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="tesla" aria-pressed="false" hidden>테슬라 <span class="n">19</span></button>
-          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="etc" aria-pressed="false" hidden>기타 <span class="n">274</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="all" aria-pressed="true">전체 <span class="n">762</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="benz" aria-pressed="false">벤츠 <span class="n">158</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="bmw" aria-pressed="false">BMW <span class="n">172</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="audi" aria-pressed="false">아우디 <span class="n">72</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="vw" aria-pressed="false">폭스바겐 <span class="n">38</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="porsche" aria-pressed="false">포르쉐 <span class="n">16</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="tesla" aria-pressed="false">테슬라 <span class="n">20</span></button>
+          <button class="hchip" type="button" data-brand-hall="imp" data-brand-chip="etc" aria-pressed="false">기타 <span class="n">273</span></button>
         </div>
+      </div>
+    </div>
+
+    <div class="qscroll fchips" id="quickChips" role="group" aria-label="빠른 필터">
+      <button class="fchip" type="button" data-quick="p1" aria-pressed="false">1,000만 이하</button>
+      <button class="fchip" type="button" data-quick="p2" aria-pressed="false">1,000~2,000만</button>
+      <button class="fchip" type="button" data-quick="p3" aria-pressed="false">2,000~3,000만</button>
+      <button class="fchip" type="button" data-quick="p4" aria-pressed="false">3,000~5,000만</button>
+      <button class="fchip" type="button" data-quick="p5" aria-pressed="false">5,000만 이상</button>
+      <button class="fchip" type="button" data-quick="suv" aria-pressed="false">SUV</button>
+      <button class="fchip" type="button" data-quick="hybrid" aria-pressed="false">하이브리드</button>
+      <button class="fchip" type="button" data-quick="ev" aria-pressed="false">전기차</button>
+      <button class="fchip" type="button" data-quick="gas" aria-pressed="false">가솔린</button>
+      <button class="fchip" type="button" data-quick="diesel" aria-pressed="false">디젤</button>
+      <button class="fchip" type="button" data-quick="lpg" aria-pressed="false">LPG</button>
+      <button class="fchip" type="button" data-quick="awd" aria-pressed="false">4륜</button>
+      <button class="fchip" type="button" data-quick="shorts" aria-pressed="false">쇼츠 있음</button>
+      <button class="fchip" type="button" data-quick="nofault" aria-pressed="false">무사고</button>
+    </div>
+
+    <div class="sortbar">
+      <div class="sorttabs" id="sortTabs" role="group" aria-label="정렬">
+        <button class="stab on" type="button" data-sort="rec" aria-pressed="true">추천순</button>
+        <button class="stab" type="button" data-sort="price_asc" aria-pressed="false">낮은가격순</button>
+        <button class="stab" type="button" data-sort="price_desc" aria-pressed="false">높은가격순</button>
+        <button class="stab" type="button" data-sort="km_asc" aria-pressed="false">짧은주행순</button>
+        <button class="stab" type="button" data-sort="new" aria-pressed="false">신규입고순</button>
+      </div>
+      <div class="viewtoggle" id="viewToggle" role="group" aria-label="보기 방식">
+        <button class="vbtn" type="button" data-view="list" aria-pressed="false" aria-label="1열 보기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="18" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button class="vbtn" type="button" data-view="card" aria-pressed="true" aria-label="2열 보기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
     </div>
     <p class="ibar-note" id="ibarNote" aria-live="polite" hidden></p>
   </div>
 
   <main class="floor" id="floor">
-    <div class="v2-strip" id="v2Strip"><span id="v2Stat">목록 불러오는 중…</span></div>
-    <div class="tools" id="tools">
-      <div class="search">
-        <span class="s-ico" aria-hidden="true">🔍</span>
-        <input class="q" id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="차명 · 번호판 · 연료 · 시트색 검색" aria-label="차량 검색" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <button class="q-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
-      </div>
-      <div class="fchips" id="quickChips" role="group" aria-label="빠른 필터">
-        <button class="fchip" type="button" data-quick="hybrid" aria-pressed="false">하이브리드</button>
-        <button class="fchip" type="button" data-quick="ev" aria-pressed="false">전기차</button>
-        <button class="fchip" type="button" data-quick="gas" aria-pressed="false">가솔린</button>
-        <button class="fchip" type="button" data-quick="diesel" aria-pressed="false">디젤</button>
-        <button class="fchip" type="button" data-quick="awd" aria-pressed="false">4륜</button>
-        <button class="fchip" type="button" data-quick="nofault" aria-pressed="false">무사고</button>
-      </div>
-      <div class="pchips" id="priceChips" role="group" aria-label="가격대 필터">
-        <button class="pchip on" type="button" data-price="all" aria-pressed="true">전체</button>
-        <button class="pchip" type="button" data-price="p1" aria-pressed="false">~1,000만</button>
-        <button class="pchip" type="button" data-price="p2" aria-pressed="false">1,000~2,000만</button>
-        <button class="pchip" type="button" data-price="p3" aria-pressed="false">2,000~3,000만</button>
-        <button class="pchip" type="button" data-price="p4" aria-pressed="false">3,000~5,000만</button>
-        <button class="pchip" type="button" data-price="p5" aria-pressed="false">5,000만~</button>
-      </div>
-      <div class="sortrow">
-        <span class="sort-count" id="sortCount" aria-live="polite"></span>
-        <div class="viewtoggle" id="viewToggle" role="group" aria-label="보기 방식">
-          <button class="vbtn" type="button" data-view="card" aria-pressed="false" aria-label="카드 보기">⊞ 카드</button>
-          <button class="vbtn" type="button" data-view="list" aria-pressed="true" aria-label="리스트 보기">☰ 리스트</button>
-        </div>
-        <label class="sortbox" for="sortSel">
-          <span class="sort-k">정렬</span>
-          <select class="sortsel" id="sortSel">
-            <option value="default">기본</option>
-            <option value="price_asc">낮은가격순</option>
-            <option value="price_desc">높은가격순</option>
-            <option value="year_desc">최신연식순</option>
-            <option value="km_asc">짧은주행순</option>
-          </select>
-        </label>
-      </div>
-    </div>
-
-    <div class="bays" id="bays">
-
-    </div>
-
+    <section class="recent tray" id="listRecent" hidden aria-label="최근 본 차량">
+      <div class="recent-h"><h2>최근 본 차량</h2><button class="linkbtn" type="button" data-clear-recent>전체 삭제</button></div>
+      <div class="recent-row" id="listRecentRow"></div>
+    </section>
+    <div class="v2-strip"><span id="v2Stat">목록 불러오는 중…</span></div>
+    <div class="bays" id="bays"></div>
     <div class="v2-more" id="v2More" hidden><button class="v2-more-btn" id="v2MoreBtn" type="button">더 보기 <b>24</b>대</button><span class="v2-more-end" id="v2MoreEnd" hidden>모두 표시했어요</span></div>
-
-    <div class="empty result" id="emptyResult" hidden>
+    <div class="empty" id="emptyResult" hidden>
       <strong>조건에 맞는 차량이 없어요</strong>
       <p>검색어·필터를 바꿔 다시 찾아보세요.</p>
       <div class="e-act"><button class="act reset-btn" id="resetFilter" type="button">필터 초기화</button></div>
     </div>
   </main>
+</section>
 
-<footer class="foot">
-  <div class="foot-ch" role="group" aria-label="중고짱 공식 채널">
-    <a class="foot-cha" href="https://www.youtube.com/@%EC%A4%91%EA%B3%A0%EC%A7%B1-x7g" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">▶</span><span class="foot-chn">YouTube</span></a>
-    <a class="foot-cha" href="https://www.instagram.com/car._.jjang/" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">◎</span><span class="foot-chn">Instagram</span></a>
-    <a class="foot-cha" href="https://www.tiktok.com/@user7683746677920" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">♪</span><span class="foot-chn">TikTok</span></a>
-    <a class="foot-cha" href="https://www.facebook.com/ValueOnShop/" target="_blank" rel="noopener"><span class="foot-chi" aria-hidden="true">f</span><span class="foot-chn">Facebook</span></a>
+<!-- ═══════════ 찜 화면 ═══════════ -->
+<section class="scr scr-fav" id="scrFav" hidden>
+  <header class="phead">
+    <h1>찜한 차량</h1>
+    <span class="phead-sub" id="favCount"></span>
+  </header>
+  <div class="bays fav-grid" id="favList"></div>
+  <div class="empty" id="favEmpty">
+    <strong>찜한 차량이 없어요</strong>
+    <p>마음에 드는 차량의 ♡ 하트를 누르면 여기에 모아 둡니다.</p>
+    <div class="e-act"><button class="act" type="button" data-go="search">차량 보러 가기</button></div>
   </div>
-  <p class="foot-trust">실매물 <b>3448</b>대 · 성능기록부 원본 공개 · 매일 09:00 / 18:00 자동 갱신</p>
-  <div class="foot-share" role="group" aria-label="공유 · 주소 복사">
-    <button class="foot-sbtn" type="button" data-share-showroom><span aria-hidden="true">🔗</span> 전시장 링크 공유</button>
-    <button class="foot-sbtn" type="button" data-copy-addr><span aria-hidden="true">📍</span> 주소 복사</button>
-  </div>
-  <details class="foot-faq">
-    <summary>자주 묻는 질문 (FAQ)</summary>
-    <dl class="foot-faq-list">
-      <div class="foot-faq-i"><dt>당일출고 정말 가능한가요?</dt><dd>서류·보험 확인 후 연중무휴 당일출고 가능합니다. (상담 시 안내)</dd></div>
-      <div class="foot-faq-i"><dt>전액할부 · 저신용 진행 되나요?</dt><dd>차량·신용 조건에 맞춰 전액할부·금융 상담을 도와드립니다.</dd></div>
-      <div class="foot-faq-i"><dt>타던 차 대차 · 최고가 매입 절차는?</dt><dd>차량번호·주행거리만 문자로 보내 주시면 빠르게 견적·대차 안내해 드립니다.</dd></div>
-    </dl>
-  </details>
-  <div class="foot-card">
-    <strong class="foot-name">중고짱</strong>
-    <span class="foot-addr">인천광역시 서해구 염곡로52, 206호</span>
-    <span class="foot-meta"><a class="foot-tel" href="tel:050-6771-1991">050-6771-1991</a><span class="foot-sep" aria-hidden="true">·</span><span>연중무휴</span></span>
-  </div>
-</footer>
-</div>
+</section>
 
+<!-- ═══════════ 내차팔기 화면 ═══════════ -->
+<section class="scr scr-sell" id="scrSell" hidden>
+  <header class="phead">
+    <h1>내차팔기</h1>
+  </header>
+  <div class="sell-wrap">
+    <div class="sell-hero">
+      <strong>타시던 차<br>최고가 매입 · 대차 상담</strong>
+      <p>차량번호와 주행거리만 문자로 보내 주시면 빠르게 견적·대차 안내해 드립니다.</p>
+    </div>
+    <ol class="sell-steps">
+      <li><b>1</b><span><strong>문자·전화 문의</strong>차량번호·주행거리 전송</span></li>
+      <li><b>2</b><span><strong>시세·대차 견적</strong>차량 상태 확인 후 안내</span></li>
+      <li><b>3</b><span><strong>당일 매입·출고</strong>서류·보험 확인 후 연중무휴 진행</span></li>
+    </ol>
+    <div class="sell-acts">
+      <a class="cta-btn call" href="tel:050-6771-1991">📞 전화 050-6771-1991</a>
+      <a class="cta-btn sms" href="sms:050-6771-1991?body=%EC%A4%91%EA%B3%A0%EC%A7%B1%20%EB%82%B4%EC%B0%A8%ED%8C%94%EA%B8%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94" data-sms-body="중고짱 내차팔기 문의드려요">💬 문자 문의</a>
+      <a class="cta-btn kakao" href="https://open.kakao.com/o/s5chj22i" target="_blank" rel="noopener">💬 카톡 1:1 문의</a>
+    </div>
+    <div class="sell-info">
+      <div><b>전액할부 · 저신용</b><span>차량·신용 조건에 맞춰 금융 상담을 도와드립니다.</span></div>
+      <div><b>방문 전 확인</b><span>주차·시운전 일정은 전화로 확인해 주세요.</span></div>
+      <div><b>전시장 주소</b><span>인천광역시 서해구 염곡로52, 206호</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 하단 탭 바 ═══════════ -->
+<nav class="tabbar" id="tabBar" aria-label="하단 메뉴">
+  <button class="tab" type="button" data-tab-go="home" aria-current="page">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11.2L12 4l8 7.2V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+    <span>홈</span>
+  </button>
+  <button class="tab" type="button" data-tab-go="search">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <span>검색</span>
+  </button>
+  <button class="tab" type="button" data-tab-go="fav">
+    <span class="tab-ico"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.3l-1.2-1.1C6.1 15.1 3 12.3 3 8.9 3 6.2 5.1 4 7.8 4c1.5 0 3 .7 4.2 2 1.2-1.3 2.7-2 4.2-2C18.9 4 21 6.2 21 8.9c0 3.4-3.1 6.2-7.8 10.3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span class="tab-badge" id="favBadge" hidden>0</span></span>
+    <span>찜</span>
+  </button>
+  <button class="tab" type="button" data-tab-go="sell">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 15l1.5-5A2.5 2.5 0 0 1 8.9 8h6.2a2.5 2.5 0 0 1 2.4 2l1.5 5M4 15h16v4a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-9v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="7.5" cy="16.5" r="1" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1" fill="currentColor"/></svg>
+    <span>내차팔기</span>
+  </button>
+</nav>
+
+<!-- ═══════════ 상세 오버레이 ═══════════ -->
 <div class="veil" id="veil" hidden></div>
 <div class="sheetbox" id="sheetbox" hidden></div>
 
-<!-- ═══ 오시는 길 시트 ═══ -->
+<!-- ═══════════ 오시는 길 시트 ═══════════ -->
 <div class="veil" id="routeVeil" hidden></div>
 <div class="sheetbox routebox" id="routeBox" hidden>
   <article class="sheet route-sheet active" aria-labelledby="routeTitle">
@@ -305,15 +341,11 @@
           <a class="vlink ig" href="https://www.instagram.com/car._.jjang/" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">◎</span> Instagram @car._.jjang</a>
         </div>
       </div>
-      <div class="rt-card rt-ch">
-        <div class="rt-k">내 차 팔기 · 대차 문의</div>
-        <p class="rt-sell">타시던 차 최고가 매입 · 대차 상담 <a href="tel:050-6771-1991">050-6771-1991</a></p>
-      </div>
     </div>
   </article>
 </div>
 
-<!-- ═══ 차량 2대 비교 시트 ═══ -->
+<!-- ═══════════ 차량 2대 비교 시트 ═══════════ -->
 <div class="veil" id="cmpVeil" hidden></div>
 <div class="sheetbox cmpbox" id="cmpBox" hidden>
   <article class="sheet cmp-sheet active" aria-labelledby="cmpTitle">
@@ -331,19 +363,18 @@
     </footer>
   </article>
 </div>
-
 <div class="cmpbar" id="cmpBar" hidden>
   <div class="cmpbar-chips" id="cmpChips"></div>
   <button class="cmpbar-go" id="cmpGo" type="button" disabled>⇄ 나란히 비교</button>
 </div>
 
-<!-- ═══ 성능기록부 원본 시트 ═══ -->
+<!-- ═══════════ 성능기록부 원본 뷰어 ═══════════ -->
 <div class="veil" id="inspVeil" hidden></div>
 <div class="sheetbox inspbox" id="inspBox" hidden>
   <article class="sheet insp-sheet active" aria-labelledby="inspTitle">
     <header class="sh-head">
       <div class="sh-tags"><span class="ztag">📄 성능기록부 원본</span></div>
-      <button class="sh-close" type="button" data-close-insp aria-label="성능기록부 닫기">✕</button>
+      <button class="sh-close" type="button" aria-label="성능기록부 닫기">✕</button>
     </header>
     <div class="sh-body">
       <h3 id="inspTitle">성능기록부 원본</h3>
@@ -358,7 +389,7 @@
   </article>
 </div>
 
-<!-- ═══ 사진 크게 보기 (라이트박스) ═══ -->
+<!-- ═══════════ 사진 크게 보기 (라이트박스) ═══════════ -->
 <div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <div class="lb-bar">
     <span class="lb-count" id="lbCount"></span>
@@ -371,20 +402,10 @@
   <div class="lb-strip" id="lbStrip"></div>
 </div>
 
-<!-- ═══ 우측 하단 플로팅: 카톡·전화·문자 원형 3버튼 + 맨 위로 ═══ -->
-<div class="fabwrap" id="fabWrap">
-  <button class="fab fab-top" id="fabTop" type="button" aria-label="맨 위로">↑</button>
-  <a class="fab fab-kakao" href="https://open.kakao.com/o/s5chj22i" target="_blank" rel="noopener" aria-label="카카오톡 1:1 문의 (새 창)"><span class="fab-ico fab-kico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" focusable="false"><path d="M12 4C6.9 4 2.8 7.1 2.8 11c0 2.3 1.4 4.3 3.5 5.6-.2 1-.7 2.2-1.4 3.1 1.6-.6 3.2-1.4 4.3-2.1.9.2 1.8.4 2.8.4 5.1 0 9.2-3.1 9.2-7S17.1 4 12 4z" fill="currentColor"/></svg></span><span class="fab-tx">카톡</span></a>
-  <div class="fabpair" role="group" aria-label="빠른 문의">
-    <a class="fab fab-tel" href="tel:050-6771-1991" aria-label="전화 문의 050-6771-1991"><span class="fab-ico" aria-hidden="true">📞</span><span class="fab-tx">전화</span></a>
-    <a class="fab fab-sms" href="sms:050-6771-1991" data-sms-body="중고짱 실매물 전시장 문의드려요" aria-label="문자 문의 050-6771-1991"><span class="fab-ico" aria-hidden="true">💬</span><span class="fab-tx">문자</span></a>
-  </div>
-</div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript>
-  <div class="noscript">이 전시장은 자바스크립트를 켜야 문이 열립니다. 전화 <a href="tel:050-6771-1991">050-6771-1991</a>로 문의해 주세요.</div>
+  <div class="noscript">이 전시장은 자바스크립트를 켜야 열립니다. 전화 <a href="tel:050-6771-1991">050-6771-1991</a>로 문의해 주세요.</div>
 </noscript>
 <script src="app.js"></script>
 </body>
