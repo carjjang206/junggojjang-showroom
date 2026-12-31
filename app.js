@@ -564,11 +564,17 @@
     scrollTop();
   }
   function enterHall(h, reset) {
-    if (reset !== false) { state.tab = 'all'; state.brand = 'all'; state.q = ''; state.quick = ''; state.sort = 'rec'; if (qInput) qInput.value = ''; }
+    if (reset !== false) { state.tab = 'all'; state.brand = 'all'; state.quick = ''; state.sort = 'rec'; clearSearch(); }
     state.hall = h === 'kr' || h === 'imp' ? h : 'all';
     showScreen('list');
     renderListScreen();
     blurActive();
+  }
+  // 검색어 비우기 — 다른 탭·관·카테고리·브랜드로 넘어갈 때 이전 검색문구가 남지 않게
+  function clearSearch() {
+    state.q = '';
+    if (qInput) qInput.value = '';
+    if (qClear) qClear.hidden = true;
   }
   function openSearch(q, quick) {
     state.tab = 'all'; state.brand = 'all'; state.sort = 'rec';
@@ -580,14 +586,14 @@
     blurActive();
   }
   function switchTab(name) {
-    if (name === 'home') { showScreen('home'); renderRecentTrays(); return; }
+    if (name === 'home') { if (state.screen !== 'home') clearSearch(); showScreen('home'); renderRecentTrays(); return; }
     if (name === 'search') {
-      if (state.screen !== 'list') { state.hall = 'all'; renderListScreen(); showScreen('list'); }
+      if (state.screen !== 'list') { state.hall = 'all'; clearSearch(); renderListScreen(); showScreen('list'); }
       else scrollTop();
       return;
     }
-    if (name === 'fav') { showScreen('fav'); renderFavScreen(); return; }
-    if (name === 'sell') { showScreen('sell'); return; }
+    if (name === 'fav') { if (state.screen !== 'fav') clearSearch(); showScreen('fav'); renderFavScreen(); return; }
+    if (name === 'sell') { if (state.screen !== 'sell') clearSearch(); showScreen('sell'); return; }
   }
 
   /* ══ 상세 시트 ══ */
@@ -776,11 +782,12 @@
     }
 
     var favOn = isFav(car.p);
+    // 상단 고정 바(스크롤해도 상단 고정): 뒤로 · 차량번호 · 공유 · 찜
     var topBar = '<div class="v6d-top">'
-      + '<button class="d-circ sh-close" type="button" aria-label="상세 닫기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
-      + '<span class="d-logo">중고<span class="red">짱</span></span>'
+      + '<button class="d-circ sh-close" type="button" aria-label="상세 닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+      + '<strong class="d-plate" aria-label="차량번호 ' + pl + '">' + pl + '</strong>'
       + '<span class="d-side">'
-      + '<button class="d-circ" type="button" data-share-car="' + pl + '" data-car-name="' + nm + '" aria-label="이 차 링크 공유"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" stroke="currentColor" stroke-width="1.8"/></svg></button>'
+      + '<button class="d-circ" type="button" data-share-car="' + pl + '" data-car-name="' + nm + '" aria-label="이 차 링크 공유"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" stroke="currentColor" stroke-width="1.8"/></svg></button>'
       + '<button class="d-circ fav-btn' + (favOn ? ' on' : '') + '" type="button" data-fav="' + pl + '" aria-pressed="' + (favOn ? 'true' : 'false') + '" aria-label="' + pl + ' 찜하기">' + heartSvg(favOn) + '</button>'
       + '</span></div>';
 
@@ -901,7 +908,8 @@
       + '</div>';
 
     return '<article class="sheet v6d active" data-sheet="' + pl + '" aria-label="' + nm + ' 상세">'
-      + '<div class="v6d-gal">' + topBar
+      + topBar
+      + '<div class="v6d-gal">'
       + '<div class="v6d-track" tabindex="0" aria-label="' + nm + ' 실사 사진 ' + imgs.length + '장">' + gal + '</div>'
       + '<div class="d-count" aria-hidden="true">1 / ' + imgs.length + '</div>'
       + '</div>'
@@ -1458,11 +1466,11 @@
         if (el.classList.contains('hseg')) {
           var nh = el.getAttribute('data-hall-sw');
           if (state.hall === nh) return;
-          state.hall = nh; state.brand = 'all'; state.tab = 'all'; renderListScreen(); scrollTop(); return;
+          state.hall = nh; state.brand = 'all'; state.tab = 'all'; clearSearch(); renderListScreen(); scrollTop(); return;
         }
         if (el.classList.contains('hchip')) {
-          if (el.hasAttribute('data-body-chip')) { state.tab = el.getAttribute('data-body-chip'); renderListScreen(); scrollTop(); return; }
-          if (el.hasAttribute('data-brand-chip')) { state.brand = el.getAttribute('data-brand-chip'); renderListScreen(); scrollTop(); return; }
+          if (el.hasAttribute('data-body-chip')) { state.tab = el.getAttribute('data-body-chip'); clearSearch(); renderListScreen(); scrollTop(); return; }
+          if (el.hasAttribute('data-brand-chip')) { state.brand = el.getAttribute('data-brand-chip'); clearSearch(); renderListScreen(); scrollTop(); return; }
         }
         if (el.classList.contains('fchip')) {
           var qk = el.getAttribute('data-quick');
@@ -1495,7 +1503,7 @@
           ev.preventDefault();
           var g = el.getAttribute('data-go');
           if (g === 'home') switchTab('home');
-          else if (g === 'search') { state.hall = 'all'; showScreen('list'); renderListScreen(); }
+          else if (g === 'search') { state.hall = 'all'; clearSearch(); showScreen('list'); renderListScreen(); }
           return;
         }
       }
@@ -1521,7 +1529,7 @@
       ev.preventDefault();
       var g = t.getAttribute('data-go');
       if (g === 'home') switchTab('home');
-      else if (g === 'search') { state.hall = 'all'; showScreen('list'); renderListScreen(); }
+      else if (g === 'search') { state.hall = 'all'; clearSearch(); showScreen('list'); renderListScreen(); }
     }
   });
 
@@ -1543,7 +1551,7 @@
     state.q = ''; if (state.screen === 'list') renderListScreen();
     if (qInput && qInput.focus) qInput.focus();
   });
-  if (listBack) listBack.addEventListener('click', function () { showScreen('home'); renderRecentTrays(); });
+  if (listBack) listBack.addEventListener('click', function () { clearSearch(); showScreen('home'); renderRecentTrays(); });
   if (listSearchFocus) listSearchFocus.addEventListener('click', function () { if (qInput) { qInput.focus(); qInput.select && qInput.select(); } });
   if (heroSearchForm) heroSearchForm.addEventListener('submit', function (ev) {
     ev.preventDefault();
