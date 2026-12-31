@@ -24,7 +24,8 @@
     p1: '1,000만 이하', p2: '1,000~2,000만', p3: '2,000~3,000만', p4: '3,000~5,000만', p5: '5,000만 이상',
     suv: 'SUV', hybrid: '하이브리드', ev: '전기차', gas: '가솔린', diesel: '디젤', lpg: 'LPG', awd: '4륜', shorts: '쇼츠 있음', nofault: '무사고'
   };
-  var SORT_LABELS = { rec: '추천순', price_asc: '낮은가격순', price_desc: '높은가격순', km_asc: '짧은주행순', new: '신규입고순' };
+  var SORT_LABELS = { rec: '추천순', price_asc: '가격순 ↑', price_desc: '가격순 ↓', km_asc: '주행순 ↑', km_desc: '주행순 ↓', new: '신규입고' };
+  var SORT_BASE = { rec: 'rec', price: 'price', km: 'km', 'new': 'new' };
   var K_FAV = 'jj_fav_v1', K_RECENT = 'jj_recent_v1', K_VIEW = 'jj_view_v6', K_CMP = 'jj_cmp_v6';
   var PAGE = 24;
   var SHARE_URL = 'https://junggojjang.pages.dev/';
@@ -245,6 +246,7 @@
       if (sort === 'price_asc') return (a.pr - b.pr) || (a.idx - b.idx);
       if (sort === 'price_desc') return (b.pr - a.pr) || (a.idx - b.idx);
       if (sort === 'km_asc') return (a.km - b.km) || (a.idx - b.idx);
+      if (sort === 'km_desc') return (b.km - a.km) || (a.idx - b.idx);
       if (sort === 'new') {
         var ya = ymVal(a), yb = ymVal(b);
         if (ya !== yb) return ya < yb ? 1 : -1;
@@ -400,14 +402,35 @@
       if (key === 'shorts') chips[i].innerHTML = '쇼츠 있음 <span class="qn">' + rlCount + '</span>';
     }
   }
+  // 정렬 상태 → 버튼 종류(rec·price·km·new)와 라벨
+  function sortBaseOf(sort) {
+    if (sort === 'price_asc' || sort === 'price_desc') return 'price';
+    if (sort === 'km_asc' || sort === 'km_desc') return 'km';
+    return SORT_BASE[sort] || 'rec';
+  }
+  function sortBtnLabel(base, sort) {
+    if (base === 'price') return '가격순' + (sort === 'price_asc' ? ' ↑' : sort === 'price_desc' ? ' ↓' : '');
+    if (base === 'km') return '주행순' + (sort === 'km_asc' ? ' ↑' : sort === 'km_desc' ? ' ↓' : '');
+    if (base === 'new') return '신규입고';
+    return '추천순';
+  }
+  function sortBtnAria(base, sort) {
+    if (base === 'price') return '가격순 ' + (sort === 'price_desc' ? '내림차순(높은 가격 먼저)' : sort === 'price_asc' ? '오름차순(낮은 가격 먼저)' : '— 누르면 낮은 가격순');
+    if (base === 'km') return '주행순 ' + (sort === 'km_desc' ? '내림차순(긴 주행 먼저)' : sort === 'km_asc' ? '오름차순(짧은 주행 먼저)' : '— 누르면 짧은 주행순');
+    if (base === 'new') return '신규입고순(등록연월 최신 먼저)';
+    return '추천순(쇼츠 연결·최신 연식 우선)';
+  }
   function renderSortTabs() {
     if (!sortTabs) return;
     var bs = sortTabs.querySelectorAll('.stab');
+    var curBase = sortBaseOf(state.sort);
     for (var i = 0; i < bs.length; i++) {
-      var on = bs[i].getAttribute('data-sort') === state.sort;
+      var base = bs[i].getAttribute('data-sort');
+      var on = base === curBase;
       bs[i].classList.toggle('on', on);
       bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on && bs[i].scrollIntoView) { try { bs[i].scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+      bs[i].textContent = sortBtnLabel(base, on ? state.sort : '');
+      bs[i].setAttribute('aria-label', sortBtnAria(base, on ? state.sort : ''));
     }
   }
   function renderListScreen() {
@@ -1477,7 +1500,13 @@
           state.quick = (state.quick === qk) ? '' : qk;
           renderListScreen(); scrollTop(); return;
         }
-        if (el.classList.contains('stab')) { state.sort = el.getAttribute('data-sort'); renderListScreen(); scrollTop(); return; }
+        if (el.classList.contains('stab')) {
+          var sk = el.getAttribute('data-sort');
+          if (sk === 'price') state.sort = (state.sort === 'price_asc') ? 'price_desc' : 'price_asc';
+          else if (sk === 'km') state.sort = (state.sort === 'km_asc') ? 'km_desc' : 'km_asc';
+          else state.sort = sk;
+          renderListScreen(); scrollTop(); return;
+        }
         if (el.classList.contains('vbtn')) { applyView(el.getAttribute('data-view'), true); return; }
         if (el.classList.contains('qchip') && el.hasAttribute('data-home-quick')) { openSearch('', el.getAttribute('data-home-quick')); return; }
         if (el.classList.contains('ccard')) { openSheet(el.getAttribute('data-plate'), el); return; }
